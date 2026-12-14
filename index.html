@@ -2,262 +2,239 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>مبيعاتك اسهل ويانا</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-        body { font-family: 'Cairo', sans-serif; background-color: #f4f6f5; color: #1e293b; direction: rtl; }
+        body { font-family: 'Cairo', sans-serif; }
         .bg-brand { background-color: #0d5c4a; }
         .text-brand { color: #0d5c4a; }
         .border-brand { border-color: #0d5c4a; }
-        /* تصميم مخصص لشاشات اللمس والتاجر */
     </style>
 </head>
-<body class="pb-20">
+<body class="bg-gray-100 pb-20">
 
     <!-- الشريط العلوي الثابت -->
-    <header class="bg-brand text-white p-3 shadow-md flex justify-between items-center sticky top-0 z-40">
+    <header class="bg-brand text-white p-4 shadow-md flex justify-between items-center sticky top-0 z-50">
         <div class="flex items-center gap-3">
-            <button onclick="toggleSidebar()" class="text-xl"><i class="fa fa-bars"></i></button>
-            <h1 class="text-lg font-bold">مبيعاتك اسهل ويانا</h1>
+            <span class="text-xl font-bold">مبيعاتك اسهل ويانا</span>
         </div>
-        <div class="flex items-center gap-3">
-            <button onclick="openCart()" class="relative bg-white text-brand p-2 rounded-full shadow">
-                <i class="fa fa-shopping-cart"></i>
-                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+        
+        <div class="flex items-center gap-4">
+            <!-- أيقونة السلة -->
+            <button onclick="switchTab('cart')" class="relative">
+                <i class="fa fa-shopping-cart text-2xl"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center font-bold">0</span>
+            </button>
+            <button onclick="toggleSidebar()">
+                <i class="fa fa-bars text-2xl"></i>
             </button>
         </div>
     </header>
 
-    <!-- القائمة الجانبية -->
-    <div id="sidebar" class="fixed inset-y-0 right-0 bg-white w-3/4 max-w-xs shadow-lg transform translate-x-full transition-transform duration-300 z-50 p-5 flex flex-col justify-between">
+    <!-- الشريط الجانبي (القائمة) -->
+    <nav id="sidebar" class="fixed inset-y-0 right-0 bg-white shadow-xl w-64 transform translate-x-full transition-transform duration-300 z-50 p-6 flex flex-col justify-between">
         <div>
-            <div class="flex justify-between items-center mb-6 border-b pb-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold">م</div>
-                    <div>
-                        <h4 class="font-bold text-sm">إدارة الحساب</h4>
-                        <span class="text-xs text-gray-500">نسخة غير محدودة</span>
-                    </div>
-                </div>
-                <button onclick="toggleSidebar()" class="text-gray-500"><i class="fa fa-times"></i></button>
+            <div class="flex justify-between items-center mb-6">
+                <h4 class="font-bold text-lg text-brand">القائمة</h4>
+                <span onclick="toggleSidebar()" class="cursor-pointer text-gray-500"><i class="fa fa-times text-xl"></i></span>
             </div>
-            <nav class="space-y-4">
-                <a href="#" onclick="switchTab('pos'); toggleSidebar();" class="flex items-center gap-3 text-gray-700 font-semibold py-2">
-                    <i class="fa fa-cash-register text-brand"></i> نقطة البيع السريع
+            
+            <div class="space-y-4">
+                <a href="#" onclick="switchTab('pos'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
+                    <i class="fa fa-cash-register text-brand"></i>
+                    <span>نقطة البيع</span>
                 </a>
-                <a href="#" onclick="switchTab('inventory'); toggleSidebar();" class="flex items-center gap-3 text-gray-700 font-semibold py-2">
-                    <i class="fa fa-boxes text-brand"></i> المخازن والمنتجات
+                <a href="#" onclick="switchTab('inventory'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
+                    <i class="fa fa-boxes text-brand"></i>
+                    <span>المخازن</span>
                 </a>
-                <a href="#" onclick="switchTab('invoices'); toggleSidebar();" class="flex items-center gap-3 text-gray-700 font-semibold py-2">
-                    <i class="fa fa-file-invoice text-brand"></i> الفواتير
+                <a href="#" onclick="switchTab('invoices'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
+                    <i class="fa fa-file-invoice text-brand"></i>
+                    <span>الفواتير</span>
                 </a>
-                <a href="#" onclick="switchTab('customers'); toggleSidebar();" class="flex items-center gap-3 text-gray-700 font-semibold py-2">
-                    <i class="fa fa-users text-brand"></i> العملاء والديون
+                <a href="#" onclick="switchTab('reports'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
+                    <i class="fa fa-chart-line text-brand"></i>
+                    <span>التقارير</span>
                 </a>
-                <a href="#" onclick="switchTab('reports'); toggleSidebar();" class="flex items-center gap-3 text-gray-700 font-semibold py-2">
-                    <i class="fa fa-chart-line text-brand"></i> التقارير والأرباح
+                <a href="#" onclick="switchTab('financial'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
+                    <i class="fa fa-wallet text-brand"></i>
+                    <span>المالية</span>
                 </a>
-                <a href="#" onclick="switchTab('financial'); toggleSidebar();" class="flex items-center gap-3 text-gray-700 font-semibold py-2">
-                    <i class="fa fa-wallet text-brand"></i> المالية والصندوق
-                </a>
-            </nav>
+            </div>
         </div>
-        <div class="border-t pt-4 space-y-3">
-            <button onclick="createBackup()" class="w-full bg-green-100 text-brand py-2 rounded-lg font-bold text-sm flex items-center justify-center gap-2">
-                <i class="fa fa-download"></i> إنشاء نسخة احتياطية
-            </button>
-            <input type="file" id="restoreFile" class="hidden" onchange="restoreBackup(event)">
-            <button onclick="document.getElementById('restoreFile').click()" class="w-full bg-gray-100 text-gray-700 py-2 rounded-lg font-bold text-sm flex items-center justify-center gap-2">
-                <i class="fa fa-upload"></i> استعادة النسخة
-            </button>
-        </div>
-    </div>
 
-    <!-- شاشات التطبيق -->
-    <main class="p-4 space-y-4">
-        
+        <div class="border-t pt-4 space-y-2">
+            <button onclick="createBackup()" class="w-full bg-brand text-white p-2 rounded flex items-center justify-center gap-2">
+                <i class="fa fa-download"></i> تصدير البيانات
+            </button>
+            <label class="w-full bg-gray-200 text-gray-700 p-2 rounded flex items-center justify-center gap-2 cursor-pointer">
+                <input type="file" id="restoreFile" class="hidden" onchange="restoreBackup(event)">
+                <i class="fa fa-upload"></i> استيراد البيانات
+            </label>
+        </div>
+    </nav>
+    
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black opacity-50 hidden z-40"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-md mx-auto p-4 space-y-4">
+
         <!-- شاشة نقطة البيع (POS) -->
         <section id="screen-pos" class="space-y-4">
-            <!-- البحث والباركود -->
-            <div class="flex gap-2">
-                <div class="relative flex-1">
-                    <input type="text" id="searchInput" oninput="renderPOS()" placeholder="ابحث باسم المنتج أو الباركود..." class="w-full p-3 rounded-xl border border-gray-300 pr-10 focus:outline-none focus:border-brand">
-                    <i class="fa fa-search absolute right-3 top-3.5 text-gray-400"></i>
-                </div>
-                <button onclick="openScanner()" class="bg-brand text-white px-4 rounded-xl"><i class="fa fa-barcode"></i></button>
+            <div class="relative flex gap-2">
+                <input type="text" id="searchInput" placeholder="ابحث باسم المنتج أو الباركود..." class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand" oninput="renderPOS()">
+                <button onclick="openScanner()" class="bg-brand text-white px-4 py-3 rounded-lg"><i class="fa fa-barcode text-xl"></i></button>
             </div>
 
-            <!-- المنتجات الأكثر مبيعاً -->
-            <div class="bg-white p-4 rounded-xl shadow">
-                <h3 class="font-bold text-sm text-gray-600 mb-3 flex items-center gap-2">
-                    <i class="fa fa-fire text-orange-500"></i> المنتجات الأكثر مبيعاً
-                </h3>
-                <div id="productsGrid" class="grid grid-cols-2 gap-3">
-                    <!-- يتم توليدها برمجياً -->
-                </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-brand">المنتجات الأكثر مبيعاً</h3>
+                <div id="pos-grid" class="grid grid-cols-2 gap-3"></div>
             </div>
         </section>
 
-        <!-- شاشة سلة البيع -->
-        <section id="screen-cart" class="hidden space-y-4">
-            <div class="bg-white p-4 rounded-xl shadow space-y-4">
-                <div class="flex justify-between items-center border-b pb-2">
-                    <h2 class="font-bold text-brand">سلة البيع</h2>
-                    <button onclick="openScanner()" class="text-brand flex items-center gap-1 text-sm font-bold"><i class="fa fa-barcode"></i> مسح باركود</button>
-                </div>
-
-                <!-- خيارات العميل والنوع -->
-                <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="cartCustomer" value="زبون نقدي" class="p-2 border rounded-lg text-sm">
-                    <select id="cartType" class="p-2 border rounded-lg text-sm bg-gray-50">
-                        <option value="retail">تسعير بيع المفرد</option>
-                        <option value="wholesale">تسعير بيع الجملة</option>
-                    </select>
-                </div>
-
-                <!-- قائمة المنتجات المضافة في السلة -->
-                <div id="cartItemsList" class="space-y-3 max-h-60 overflow-y-auto">
-                    <!-- تضاف المنتجات هنا -->
-                </div>
-
-                <!-- إضافة سريعة -->
-                <div class="flex gap-2 pt-2 border-t">
-                    <button class="flex-1 bg-gray-100 py-2 rounded-lg text-xs font-bold text-gray-700">إضافة خدمة</button>
-                    <button onclick="switchTab('pos')" class="flex-1 bg-gray-100 py-2 rounded-lg text-xs font-bold text-gray-700">إضافة منتج</button>
-                </div>
-
-                <!-- الحسابات -->
-                <div class="bg-gray-50 p-3 rounded-xl space-y-2 text-sm">
-                    <div class="flex justify-between">
-                        <span>المجموع الجزئي:</span>
-                        <span id="subTotal" class="font-bold">0 د.ع</span>
-                    </div>
-                    <div class="flex justify-between items-center text-red-500">
-                        <span>الخصم:</span>
-                        <div class="flex items-center gap-1">
-                            <input type="number" id="cartDiscount" value="0" oninput="updateCartTotals()" class="w-20 p-1 border rounded text-center">
-                            <span>د.ع</span>
-                        </div>
-                    </div>
-                    <div class="flex justify-between text-base font-bold text-brand border-t pt-2">
-                        <span>الإجمالي:</span>
-                        <span id="grandTotal">0 د.ع</span>
-                    </div>
-                    <!-- قفل صافي الأرباح -->
-                    <div class="pt-2 border-t flex justify-between items-center">
-                        <button onclick="toggleProfit(this)" class="bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
-                            <i class="fa fa-lock"></i> <span>صافي الأرباح</span>
-                        </button>
-                        <span id="profitDisplay" class="hidden font-bold text-green-600">0 د.ع</span>
-                    </div>
-                </div>
-
-                <!-- زر الإتمام -->
-                <button onclick="completeSale()" class="w-full bg-brand text-white py-3 rounded-xl font-bold text-base shadow">✓ إتمام البيع</button>
+        <!-- شاشة السلة -->
+        <section id="screen-cart" class="space-y-4 hidden">
+            <div class="flex gap-2">
+                <button onclick="switchTab('pos')" class="bg-gray-200 p-2 rounded-lg"><i class="fa fa-arrow-right"></i></button>
+                <div class="flex-1 font-bold text-xl pt-1">سلة البيع</div>
             </div>
+
+            <div class="space-y-3">
+                <select id="sale-type" class="w-full p-2 border rounded-lg">
+                    <option value="زبون نقدي">زبون نقدي</option>
+                </select>
+                <input type="text" id="sale-discount" placeholder="تسعير بيع المفرد" class="w-full p-2 border rounded-lg">
+            </div>
+
+            <div id="cart-items" class="space-y-2"></div>
+
+            <div class="bg-gray-50 p-4 rounded-lg space-y-2">
+                <div class="flex justify-between">
+                    <span>المجموع الجزئي</span>
+                    <span id="sub-total">0 د.ع</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>الخصم</span>
+                    <input type="text" id="discount-val" value="0" class="w-20 border text-center rounded p-1" oninput="updateCartTotals()">
+                </div>
+                <div class="flex justify-between font-bold text-xl pt-2 border-t">
+                    <span>المجموع الكلي</span>
+                    <span id="grand-total" class="text-brand">0 د.ع</span>
+                </div>
+            </div>
+
+            <!-- قفل صافي الأرباح -->
+            <div class="border-t pt-2 space-y-1">
+                <button onclick="toggleProfit(this)" class="w-full bg-gray-100 p-3 rounded-lg flex items-center justify-between text-sm">
+                    <span>إخفاء الأرباح</span>
+                    <i class="fa fa-lock text-brand"></i>
+                </button>
+                <div id="profit-box" class="flex justify-between p-2 bg-gray-50 rounded">
+                    <span>صافي الأرباح</span>
+                    <span id="profit-val" class="font-bold">0 د.ع</span>
+                </div>
+            </div>
+
+            <button onclick="completeSale()" class="w-full bg-brand text-white py-4 rounded-lg font-bold text-lg shadow-lg">
+                <i class="fa fa-check"></i> إتمام البيع
+            </button>
         </section>
 
         <!-- باقي الشاشات المخفية افتراضياً -->
-        <section id="screen-invoices" class="hidden bg-white p-4 rounded-xl shadow">
-            <h2 class="font-bold text-brand mb-4">قائمة الفواتير</h2>
-            <div id="invoicesList" class="space-y-3"></div>
+        <section id="screen-invoices" class="hidden space-y-4">
+            <h2 class="font-bold text-xl">الفواتير</h2>
+            <div id="invoicesContent" class="space-y-2"></div>
         </section>
 
-        <section id="screen-customers" class="hidden bg-white p-4 rounded-xl shadow">
-            <h2 class="font-bold text-brand mb-4">العملاء والديون</h2>
-            <div id="customersList" class="space-y-3"></div>
+        <section id="screen-customers" class="hidden space-y-4">
+            <h2 class="font-bold text-xl">الزبائن</h2>
+            <div id="customersContent" class="space-y-2"></div>
         </section>
 
-        <section id="screen-inventory" class="hidden bg-white p-4 rounded-xl shadow">
-            <h2 class="font-bold text-brand mb-4">المخازن والمنتجات</h2>
-            <button onclick="addProductPrompt()" class="bg-brand text-white w-full py-2 rounded-xl mb-4">+ إضافة منتج جديد</button>
-            <div id="inventoryList" class="space-y-3"></div>
+        <section id="screen-inventory" class="hidden space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="font-bold text-xl">المخازن</h2>
+                <button onclick="addProduct()" class="bg-brand text-white px-3 py-1.5 rounded"><i class="fa fa-plus"></i></button>
+            </div>
+            <div id="inventoryContent" class="space-y-2"></div>
         </section>
 
-        <section id="screen-reports" class="hidden bg-white p-4 rounded-xl shadow">
-            <h2 class="font-bold text-brand mb-4">التقارير والأرباح</h2>
-            <div id="reportsContent" class="space-y-3"></div>
+        <section id="screen-reports" class="hidden space-y-4">
+            <h2 class="font-bold text-xl">التقارير</h2>
+            <div id="reportsContent" class="p-4 bg-white rounded shadow text-center">لا توجد بيانات</div>
         </section>
 
-        <section id="screen-financial" class="hidden bg-white p-4 rounded-xl shadow">
-            <h2 class="font-bold text-brand mb-4">المالية والصندوق</h2>
-            <div id="financialContent" class="space-y-3"></div>
+        <section id="screen-financial" class="hidden space-y-4">
+            <h2 class="font-bold text-xl">المالية</h2>
+            <div id="financialContent" class="p-4 bg-white rounded shadow text-center">0 د.ع</div>
         </section>
 
     </main>
 
     <!-- شريط التنقل السفلي -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white border-t flex justify-around p-3 z-30 shadow-lg">
-        <button onclick="switchTab('pos')" class="flex flex-col items-center text-xs text-gray-500">
-            <i class="fa fa-cash-register text-lg"></i> المبيعات
-        </button>
-        <button onclick="switchTab('inventory')" class="flex flex-col items-center text-xs text-gray-500">
-            <i class="fa fa-boxes text-lg"></i> المخازن
-        </button>
-        <button onclick="switchTab('invoices')" class="flex flex-col items-center text-xs text-gray-500">
-            <i class="fa fa-file-invoice text-lg"></i> الفواتير
-        </button>
-        <button onclick="switchTab('reports')" class="flex flex-col items-center text-xs text-gray-500">
-            <i class="fa fa-chart-line text-lg"></i> التقارير
-        </button>
-        <button onclick="switchTab('financial')" class="flex flex-col items-center text-xs text-gray-500">
-            <i class="fa fa-wallet text-lg"></i> المالية
-        </button>
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t flex justify-around p-3 z-40 max-w-md mx-auto">
+        <button onclick="switchTab('pos')"><i class="fa fa-cash-register text-2xl text-brand"></i></button>
+        <button onclick="switchTab('inventory')"><i class="fa fa-boxes text-2xl text-gray-500"></i></button>
+        <button onclick="switchTab('invoices')"><i class="fa fa-file-invoice text-2xl text-gray-500"></i></button>
+        <button onclick="switchTab('reports')"><i class="fa fa-chart-line text-2xl text-gray-500"></i></button>
+        <button onclick="switchTab('financial')"><i class="fa fa-wallet text-2xl text-gray-500"></i></button>
     </nav>
 
     <!-- البرمجة (JavaScript) -->
     <script>
         // قاعدة البيانات المحلية
-        let db = JSON.parse(localStorage.getItem('mabiatak_db')) || {
+        let db = JSON.parse(localStorage.getItem('mySalesDB')) || {
             products: [
-                { id: 1, name: 'فيكس صغير', stock: 23, buyPrice: 10000, retailPrice: 12000, wholesalePrice: 11000, barcode: '123' },
-                { id: 2, name: 'زنبيا هولندي', stock: 9, buyPrice: 5000, retailPrice: 6000, wholesalePrice: 5500, barcode: '456' }
+                { id: 1, name: 'فيكس صغير', retailPrice: 12000, wholesalePrice: 10000, buyPrice: 8000, stock: 21 },
+                { id: 2, name: 'زنّيبا هولندي', retailPrice: 6000, wholesalePrice: 5000, buyPrice: 4000, stock: 8 }
             ],
             cart: [],
             invoices: [],
-            customers: { 'زبون نقدي': 0 },
+            customers: {},
             expenses: 0,
             cashBox: 13000
         };
 
         function saveDB() {
-            localStorage.setItem('mabiatak_db', JSON.stringify(db));
+            localStorage.setItem('mySalesDB', JSON.stringify(db));
         }
 
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
             sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
         }
 
-        function switchTab(tabId) {
+        function switchTab(tabName) {
             document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
-            document.getElementById('screen-' + tabId).classList.remove('hidden');
-            if (tabId === 'pos') renderPOS();
-            if (tabId === 'cart') renderCart();
-            if (tabId === 'invoices') renderInvoices();
-            if (tabId === 'inventory') renderInventory();
-            if (tabId === 'customers') renderCustomers();
-            if (tabId === 'reports') renderReports();
-            if (tabId === 'financial') renderFinancial();
+            document.getElementById('screen-' + tabName).classList.remove('hidden');
+            if(tabName === 'pos') renderPOS();
+            if(tabName === 'cart') renderCart();
+            if(tabName === 'invoices') renderInvoices();
+            if(tabName === 'customers') renderCustomers();
+            if(tabName === 'inventory') renderInventory();
         }
 
         function renderPOS() {
-            const grid = document.getElementById('productsGrid');
-            const search = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('pos-grid');
             grid.innerHTML = '';
+            
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = db.products.filter(p => !q || p.name.includes(q));
 
-            db.products.filter(p => p.name.includes(search) || p.barcode.includes(search)).forEach(p => {
+            filtered.forEach(p => {
                 grid.innerHTML += `
-                    <div class="border rounded-xl p-3 flex flex-col justify-between">
+                    <div class="border rounded-lg p-3 shadow text-center flex flex-col justify-between">
                         <div>
-                            <h4 class="font-bold text-sm">${p.name}</h4>
-                            <p class="text-xs text-gray-500">${p.stock} في المخزن</p>
-                            <p class="text-brand font-bold text-sm mt-1">${p.retailPrice.toLocaleString()} د.ع</p>
+                            <div class="font-bold">${p.name}</div>
+                            <div class="text-xs text-gray-500">${p.stock} في المخزن</div>
+                            <div class="text-brand font-bold mt-1">${p.retailPrice.toLocaleString()} د.ع</div>
                         </div>
-                        <button onclick="addToCart(${p.id})" class="mt-2 bg-brand text-white py-1 rounded-lg text-xs font-bold">إضافة</button>
+                        <button onclick="addToCart(${p.id})" class="mt-3 bg-brand text-white py-2 rounded-lg text-sm">إضافة</button>
                     </div>
                 `;
             });
@@ -266,128 +243,121 @@
         function addToCart(productId) {
             const p = db.products.find(x => x.id === productId);
             const cartItem = db.cart.find(x => x.id === productId);
+            
             if (cartItem) {
                 cartItem.qty++;
             } else {
                 db.cart.push({ ...p, qty: 1, customPrice: p.retailPrice });
             }
-            document.getElementById('cart-count').innerText = db.cart.reduce((a, b) => a + b.qty, 0);
+            
+            document.getElementById('cart-count').innerText = db.cart.reduce((s, item) => s + item.qty, 0);
             renderCart();
         }
 
+        function updateCartTotals() {
+            const subTotal = db.cart.reduce((sum, item) => sum + (item.qty * item.customPrice), 0);
+            const discount = parseFloat(document.getElementById('discount-val').value) || 0;
+            const grandTotal = Math.max(0, subTotal - discount);
+            const buyTotal = db.cart.reduce((sum, item) => sum + (item.qty * item.buyPrice), 0);
+            const profit = grandTotal - buyTotal;
+
+            document.getElementById('sub-total').innerText = subTotal.toLocaleString() + ' د.ع';
+            document.getElementById('grand-total').innerText = grandTotal.toLocaleString() + ' د.ع';
+            document.getElementById('profit-val').innerText = profit.toLocaleString() + ' د.ع';
+        }
+
         function renderCart() {
-            switchTab('cart');
-            const list = document.getElementById('cartItemsList');
+            const list = document.getElementById('cart-items');
             list.innerHTML = '';
-            let subTotal = 0;
 
             db.cart.forEach(item => {
                 const totalLine = item.qty * item.customPrice;
-                subTotal += totalLine;
                 list.innerHTML += `
-                    <div class="border rounded-xl p-3 flex justify-between items-center">
+                    <div class="border rounded-xl p-3 flex justify-between items-center shadow-sm">
                         <div class="flex-1">
-                            <h4 class="font-bold text-sm">${item.name}</h4>
-                            <span class="text-xs text-gray-500">المتوفر: ${item.stock}</span>
-                            <div class="flex items-center gap-2 mt-1">
-                                <span class="text-xs text-amber-600 font-bold">شراء: ${item.buyPrice.toLocaleString()}</span>
-                                <input type="number" value="${item.customPrice}" onchange="updateItemPrice(${item.id}, this.value)" class="w-20 p-1 border rounded text-xs">
-                            </div>
+                            <div class="font-bold">${item.name}</div>
+                            <input type="number" class="w-24 text-xs border rounded p-1 mt-1" value="${item.customPrice}" onchange="changePrice(${item.id}, this)">
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="changeQty(${item.id}, 1)" class="bg-gray-100 px-2 py-1 rounded">+</button>
-                            <span>${item.qty}</span>
-                            <button onclick="changeQty(${item.id}, -1)" class="bg-gray-100 px-2 py-1 rounded">-</button>
+                            <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded bg-gray-200 font-bold">-</button>
+                            <span class="w-8 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded bg-gray-200 font-bold">+</button>
+                            <span class="w-24 text-left font-bold text-brand">${totalLine.toLocaleString()} د.ع</span>
                         </div>
                     </div>
                 `;
             });
 
-            document.getElementById('subTotal').innerText = subTotal.toLocaleString() + ' د.ع';
-            updateCartTotals();
-        }
-
-        function updateItemPrice(id, price) {
-            const item = db.cart.find(x => x.id === id);
-            if (item) item.customPrice = Number(price);
             updateCartTotals();
         }
 
         function changeQty(id, delta) {
             const item = db.cart.find(x => x.id === id);
-            if (item) {
-                item.qty += delta;
-                if (item.qty <= 0) db.cart = db.cart.filter(x => x.id !== id);
-            }
+            item.qty += delta;
+            if (item.qty <= 0) db.cart = db.cart.filter(x => x.id !== id);
+            document.getElementById('cart-count').innerText = db.cart.reduce((s, i) => s + i.qty, 0);
             renderCart();
         }
 
-        function updateCartTotals() {
-            let sub = db.cart.reduce((acc, i) => acc + (i.qty * i.customPrice), 0);
-            let discount = Number(document.getElementById('cartDiscount').value) || 0;
-            let grand = Math.max(0, sub - discount);
-            document.getElementById('grandTotal').innerText = grand.toLocaleString() + ' د.ع';
-
-            let buyTotal = db.cart.reduce((acc, i) => acc + (i.qty * i.buyPrice), 0);
-            let profit = Math.max(0, grand - buyTotal);
-            document.getElementById('profitDisplay').innerText = profit.toLocaleString() + ' د.ع';
+        function changePrice(id, input) {
+            const item = db.cart.find(x => x.id === id);
+            item.customPrice = parseFloat(input.value) || 0;
+            renderCart();
         }
 
         function toggleProfit(btn) {
-            const display = document.getElementById('profitDisplay');
-            if (display.classList.contains('hidden')) {
-                display.classList.remove('hidden');
-                btn.innerHTML = '<i class="fa fa-unlock"></i> <span>إخفاء الأرباح</span>';
+            const box = document.getElementById('profit-box');
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.querySelector('span').innerText = 'إخفاء الأرباح';
             } else {
-                display.classList.add('hidden');
-                btn.innerHTML = '<i class="fa fa-lock"></i> <span>صافي الأرباح</span>';
+                box.classList.add('hidden');
+                btn.querySelector('span').innerText = 'إظهار الأرباح';
             }
         }
 
         function completeSale() {
             if (db.cart.length === 0) return;
-            const sub = db.cart.reduce((acc, i) => acc + (i.qty * i.customPrice), 0);
-            const discount = Number(document.getElementById('cartDiscount').value) || 0;
-            const total = sub - discount;
+
+            const sub = db.cart.reduce((sum, item) => sum + (item.qty * item.customPrice), 0);
+            const discount = parseFloat(document.getElementById('discount-val').value) || 0;
+            const total = Math.max(0, sub - discount);
+            const buyTotal = db.cart.reduce((sum, item) => sum + (item.qty * item.buyPrice), 0);
+            const profit = total - buyTotal;
 
             const invoice = {
                 id: db.invoices.length + 1,
                 date: new Date().toLocaleDateString('ar-IQ'),
-                customer: document.getElementById('cartCustomer').value || 'زبون نقدي',
-                items: [...db.cart],
-                total: total,
-                profit: total - db.cart.reduce((acc, i) => acc + (i.qty * i.buyPrice), 0)
+                customer: document.getElementById('sale-type').value,
+                items: db.cart,
+                total,
+                profit
             };
 
             db.invoices.unshift(invoice);
-            
-            // تحديث المخزون
+
             db.cart.forEach(item => {
                 const prod = db.products.find(p => p.id === item.id);
                 if (prod) prod.stock -= item.qty;
             });
 
-            // تحديث المالية
             db.cashBox += total;
-            const customer = invoice.customer;
-            db.customers[customer] = (db.customers[customer] || 0) + total;
-
             db.cart = [];
-            document.getElementById('cart-count').innerText = 0;
+            document.getElementById('cart-count').innerText = '0';
             saveDB();
             alert('تم إتمام البيع بنجاح!');
             switchTab('pos');
         }
 
         function renderInvoices() {
-            const list = document.getElementById('invoicesList');
+            const list = document.getElementById('invoicesContent');
             list.innerHTML = '';
             db.invoices.forEach(inv => {
                 list.innerHTML += `
-                    <div class="border-b pb-3 flex justify-between items-center text-sm">
+                    <div class="border rounded p-3 bg-white shadow-sm flex justify-between items-center">
                         <div>
-                            <span class="font-bold">فاتورة #${inv.id}</span> • <span class="text-gray-500">${inv.date}</span>
-                            <p class="text-xs text-gray-600">${inv.customer}</p>
+                            <div class="font-bold">فاتورة #${inv.id} - ${inv.customer}</div>
+                            <div class="text-xs text-gray-500">${inv.date}</div>
                         </div>
                         <div class="font-bold text-brand">${inv.total.toLocaleString()} د.ع</div>
                     </div>
@@ -396,87 +366,55 @@
         }
 
         function renderCustomers() {
-            const list = document.getElementById('customersList');
+            const list = document.getElementById('customersContent');
             list.innerHTML = '';
-            Object.entries(db.customers).forEach(([name, balance]) => {
+            Object.entries(db.customers).forEach(([name, debt]) => {
                 list.innerHTML += `
-                    <div class="border-b pb-3 flex justify-between items-center text-sm">
-                        <span class="font-bold">${name}</span>
-                        <span class="font-bold ${balance >= 0 ? 'text-green-600' : 'text-red-600'}">${balance.toLocaleString()} د.ع</span>
+                    <div class="border rounded p-3 bg-white shadow-sm flex justify-between">
+                        <span>${name}</span>
+                        <span class="font-bold text-red-500">${debt.toLocaleString()} د.ع</span>
                     </div>
                 `;
             });
         }
 
         function renderInventory() {
-            const list = document.getElementById('inventoryList');
+            const list = document.getElementById('inventoryContent');
             list.innerHTML = '';
             db.products.forEach(p => {
                 list.innerHTML += `
-                    <div class="border-b pb-3 flex justify-between items-center text-sm">
+                    <div class="border rounded p-3 bg-white shadow-sm flex justify-between items-center">
                         <div>
-                            <span class="font-bold">${p.name}</span>
-                            <p class="text-xs text-gray-500">المتوفر: ${p.stock}</p>
+                            <div class="font-bold">${p.name}</div>
+                            <div class="text-xs text-gray-500">الكمية: ${p.stock} | بيع مفرد: ${p.retailPrice.toLocaleString()}</div>
                         </div>
-                        <span class="text-brand font-bold">${p.retailPrice.toLocaleString()} د.ع</span>
+                        <span class="text-xs text-gray-400">ID: ${p.id}</span>
                     </div>
                 `;
             });
         }
 
-        function addProductPrompt() {
-            const name = prompt('اسم المنتج:');
-            const stock = Number(prompt('الكمية المتوفرة:'));
-            const buyPrice = Number(prompt('سعر الشراء:'));
-            const retailPrice = Number(prompt('سعر البيع المفرد:'));
+        function addProduct() {
+            const name = prompt("اسم المنتج:");
+            if(!name) return;
+            const retailPrice = parseFloat(prompt("سعر البيع المفرد:")) || 0;
+            const buyPrice = parseFloat(prompt("سعر الشراء:")) || 0;
+            const stock = parseInt(prompt("الكمية المتوفرة:")) || 0;
 
-            if (name && stock >= 0) {
-                db.products.push({
-                    id: Date.now(),
-                    name: name,
-                    stock: stock,
-                    buyPrice: buyPrice,
-                    retailPrice: retailPrice,
-                    barcode: Math.floor(Math.random() * 900 + 100).toString()
-                });
-                saveDB();
-                renderInventory();
-            }
-        }
-
-        function renderReports() {
-            const totalSales = db.invoices.reduce((a, b) => a + b.total, 0);
-            const totalProfit = db.invoices.reduce((a, b) => a + b.profit, 0);
-            const content = document.getElementById('reportsContent');
-            content.innerHTML = `
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-green-50 p-4 rounded-xl text-center">
-                        <span class="text-xs text-gray-500">إجمالي المبيعات</span>
-                        <h4 class="font-bold text-brand text-base mt-1">${totalSales.toLocaleString()} د.ع</h4>
-                    </div>
-                    <div class="bg-amber-50 p-4 rounded-xl text-center">
-                        <span class="text-xs text-gray-500">صافي الأرباح</span>
-                        <h4 class="font-bold text-amber-600 text-base mt-1">${totalProfit.toLocaleString()} د.ع</h4>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderFinancial() {
-            const list = document.getElementById('financialContent');
-            list.innerHTML = `
-                <div class="bg-brand text-white p-4 rounded-xl text-center">
-                    <span class="text-xs text-gray-200">الرصيد النقدي في الصندوق</span>
-                    <h3 class="font-bold text-2xl mt-1">${db.cashBox.toLocaleString()} د.ع</h3>
-                </div>
-            `;
+            db.products.push({
+                id: db.products.length + 1,
+                name, retailPrice, buyPrice, stock,
+                wholesalePrice: retailPrice - 100
+            });
+            saveDB();
+            renderInventory();
         }
 
         function createBackup() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
             const dlAnchorElem = document.createElement('a');
             dlAnchorElem.setAttribute("href", dataStr);
-            dlAnchorElem.setAttribute("download", "mabiatak_backup.json");
+            dlAnchorElem.setAttribute("download", "sales_backup.json");
             dlAnchorElem.click();
         }
 
@@ -486,14 +424,13 @@
             reader.onload = function(event) {
                 db = JSON.parse(event.target.result);
                 saveDB();
-                alert('تمت استعادة البيانات بنجاح!');
+                alert('تم استعادة البيانات بنجاح!');
                 renderPOS();
             };
             reader.readAsText(file);
         }
 
-        function openCart() { switchTab('cart'); }
-        function openScanner() { alert('ميزة الباركود تعمل بالكاميرا عند الربط بـ PWA'); }
+        function openScanner() { alert("ميزة الباركود تتطلب تشغيل الكاميرا."); }
 
         // تهيئة التطبيق عند الفتح
         renderPOS();
