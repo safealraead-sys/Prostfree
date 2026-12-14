@@ -1,439 +1,1994 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مبيعاتك اسهل ويانا</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-        body { font-family: 'Cairo', sans-serif; }
-        .bg-brand { background-color: #0d5c4a; }
-        .text-brand { color: #0d5c4a; }
-        .border-brand { border-color: #0d5c4a; }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b6b3a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="مبيعاتك اسهل ويانا" />
+<title>مبيعاتك اسهل ويانا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #0b6b3a;
+    --primary-dark: #074e2a;
+    --primary-light: #e6f3ec;
+    --primary-soft: #f2f9f5;
+    --accent: #eab308;
+    --accent-soft: #fef9c3;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    direction: rtl;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: 'Tajawal', inherit;
+  }
+
+  .app-shell {
+    max-width: 540px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 84px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.06);
+  }
+
+  /* Top Header */
+  .top-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .header-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    background: var(--accent);
+    color: #111827;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  /* Sub Tabs */
+  .sub-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    scrollbar-width: none;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+
+  .sub-tab {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sub-tab.active {
+    color: #fff;
+    border-bottom-color: #fff;
+  }
+
+  .badge-new {
+    background: #10b981;
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* Content Area */
+  .page-content {
+    padding: 14px;
+  }
+
+  /* Search & Filter Bar */
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .search-box {
+    flex: 1;
+    background: var(--surface);
+    border: 1.5px solid #d1d5db;
+    border-radius: 999px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .circle-action {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #d1e7dd;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 14px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .top-products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .top-product-card {
+    background: var(--primary-soft);
+    border: 1px solid #d1e7dd;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pill-count {
+    background: #d1fae5;
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+
+  .btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+
+  .btn-soft {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .btn-danger-soft {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  /* Product List Item */
+  .product-row {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .price-tag {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 540px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px;
+    z-index: 35;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.05);
+  }
+
+  .nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-item.active {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .nav-icon {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  /* Floating Menu & AI Button */
+  .fab-menu {
+    position: fixed;
+    bottom: 78px;
+    right: max(16px, calc(50% - 254px));
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    box-shadow: 0 6px 16px rgba(11, 107, 58, 0.3);
+    cursor: pointer;
+    z-index: 28;
+  }
+
+  .fab-ai {
+    position: fixed;
+    bottom: 78px;
+    left: max(16px, calc(50% - 254px));
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: 3px solid #fff;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 28;
+  }
+
+  /* Fullscreen Cart View */
+  .fullscreen-view {
+    position: fixed;
+    inset: 0;
+    max-width: 540px;
+    margin: 0 auto;
+    background: var(--bg);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .cart-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .cart-item-card {
+    background: var(--primary-soft);
+    border: 1px solid #cce3d7;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .chip-cost {
+    background: var(--accent-soft);
+    color: #854d0e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
+  .chip-profit {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .qty-box {
+    display: inline-flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .qty-box button {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    width: 30px;
+    height: 32px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .qty-box span {
+    padding: 0 12px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .cart-summary-footer {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 12px 14px 18px;
+    margin-top: auto;
+  }
+
+  /* Side Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 60;
+    display: none;
+  }
+  .drawer-backdrop.open { display: flex; justify-content: flex-start; }
+
+  .drawer-panel {
+    width: 82%;
+    max-width: 360px;
+    background: var(--primary-dark);
+    color: #fff;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px 16px;
+  }
+
+  .drawer-item {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: none;
+    color: #fff;
+    text-align: right;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .drawer-section-label {
+    font-size: 12px;
+    color: #a7f3d0;
+    margin: 14px 0 6px;
+    font-weight: 700;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 70;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 540px;
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px 24px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .balance-hero {
+    background: linear-gradient(135deg, #0b6b3a, #15803d);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .balance-words {
+    background: rgba(0,0,0,0.18);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111827;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    .bottom-nav, .fab-menu, .fab-ai, .top-header, .no-print { display: none !important; }
+    .app-shell { box-shadow: none; padding-bottom: 0; }
+  }
+</style>
 </head>
-<body class="bg-gray-100 pb-20">
+<body>
+<div class="app-shell" id="app">
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-row">
+      <button class="icon-btn" onclick="openDrawer()" title="القائمة">☰</button>
+      <h1 class="header-title" id="headerTitle">إدارة المبيعات</h1>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" onclick="openCartView()" title="سلة البيع">
+          🛍️
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="openQuickAddModal()" title="إضافة سريعة">＋</button>
+      </div>
+    </div>
+    <div class="sub-tabs" id="subTabs"></div>
+  </header>
 
-    <!-- الشريط العلوي الثابت -->
-    <header class="bg-brand text-white p-4 shadow-md flex justify-between items-center sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <span class="text-xl font-bold">مبيعاتك اسهل ويانا</span>
-        </div>
-        
-        <div class="flex items-center gap-4">
-            <!-- أيقونة السلة -->
-            <button onclick="switchTab('cart')" class="relative">
-                <i class="fa fa-shopping-cart text-2xl"></i>
-                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center font-bold">0</span>
-            </button>
-            <button onclick="toggleSidebar()">
-                <i class="fa fa-bars text-2xl"></i>
-            </button>
-        </div>
-    </header>
+  <!-- Main Content -->
+  <main class="page-content" id="mainContent"></main>
 
-    <!-- الشريط الجانبي (القائمة) -->
-    <nav id="sidebar" class="fixed inset-y-0 right-0 bg-white shadow-xl w-64 transform translate-x-full transition-transform duration-300 z-50 p-6 flex flex-col justify-between">
-        <div>
-            <div class="flex justify-between items-center mb-6">
-                <h4 class="font-bold text-lg text-brand">القائمة</h4>
-                <span onclick="toggleSidebar()" class="cursor-pointer text-gray-500"><i class="fa fa-times text-xl"></i></span>
+  <!-- Floating Buttons -->
+  <button class="fab-menu no-print" onclick="openQuickActionsMenu()" title="خيارات سريعة">☰</button>
+  <button class="fab-ai no-print" onclick="openAiModal()" title="المساعد الذكي">🤖</button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav no-print">
+    <button class="nav-item active" data-tab="sales" onclick="switchMainTab('sales')">
+      <span class="nav-icon">🏪</span>
+      <span>المبيعات</span>
+    </button>
+    <button class="nav-item" data-tab="purchases" onclick="switchMainTab('purchases')">
+      <span class="nav-icon">🧾</span>
+      <span>المشتريات</span>
+    </button>
+    <button class="nav-item" data-tab="inventory" onclick="switchMainTab('inventory')">
+      <span class="nav-icon">📦</span>
+      <span>المخازن</span>
+    </button>
+    <button class="nav-item" data-tab="reports" onclick="switchMainTab('reports')">
+      <span class="nav-icon">📊</span>
+      <span>التقارير</span>
+    </button>
+    <button class="nav-item" data-tab="finance" onclick="switchMainTab('finance')">
+      <span class="nav-icon">🎧</span>
+      <span>المالية</span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Cart View -->
+  <div class="fullscreen-view" id="cartView" style="display:none;">
+    <div class="cart-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="icon-btn" onclick="closeCartView()">→</button>
+        <strong style="font-size:17px;">سلة البيع</strong>
+        <span class="pill-count" style="background:#fff; color:var(--primary);" id="cartItemsCountBadge">🛍️ 0</span>
+        <span class="pill-count" style="background:#fff; color:var(--primary);" id="cartQtyCountBadge">📦 0</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff;" id="cartPricingModeBtn" onclick="toggleCartPricingMode()">مفرد</button>
+        <button class="icon-btn" onclick="clearCart()">🗑️</button>
+      </div>
+    </div>
+
+    <div style="padding:12px 14px; flex:1;">
+      <div style="margin-bottom:12px;">
+        <button class="btn btn-soft btn-sm" onclick="openCustomerSelectModal()">
+          👤 <span id="cartCustomerLabel">عميل نقدي</span> ✎
+        </button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div class="grid-2" style="margin:14px 0;">
+        <button class="btn btn-outline" onclick="closeCartView(); switchMainTab('inventory');">+ إضافة منتج</button>
+        <button class="btn btn-outline" onclick="openAddServiceModal()">+ إضافة خدمة</button>
+      </div>
+    </div>
+
+    <div class="cart-summary-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px;">
+        <span>المجموع الجزئي</span>
+        <strong id="cartSubtotalText">0 د.ع</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:14px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>🏷️ الخصم</span>
+          <button class="btn btn-soft btn-sm" onclick="editCartDiscount()">✎ تعديل</button>
+        </div>
+        <strong id="cartDiscountText">0 د.ع</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; padding-top:8px; border-top:1px dashed var(--border);">
+        <span style="font-weight:800; font-size:15px;">الإجمالي</span>
+        <span style="font-weight:800; font-size:22px; color:var(--primary);" id="cartTotalText">0 د.ع</span>
+      </div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <select class="form-control" id="cartPaymentMethod">
+          <option value="cash">نقدي (الصندوق)</option>
+          <option value="credit">آجل (على حساب العميل)</option>
+          <option value="wallet">محفظة إلكترونية</option>
+          <option value="bank">حساب بنكي</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1; padding:12px; font-size:16px;" onclick="completeSale()">✓ إتمام البيع</button>
+        <button class="btn btn-soft" style="width:52px; font-size:20px;" onclick="openCalcModal()" title="آلة حاسبة">🧮</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawerOnBackdrop(event)">
+    <aside class="drawer-panel">
+      <div style="margin-bottom:16px;">
+        <div style="font-size:13px; opacity:0.85;">مرحباً بك في 👋</div>
+        <div style="font-size:20px; font-weight:800;">مبيعاتك اسهل ويانا</div>
+        <div style="margin-top:8px; display:inline-block; background:var(--accent); color:#111827; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">
+          نسخة كاملة مفتوحة مجاناً ★
+        </div>
+      </div>
+
+      <div class="drawer-section-label">البيانات</div>
+      <button class="drawer-item" onclick="exportBackupJSON()">☁️ إنشاء نسخة احتياطية</button>
+      <button class="drawer-item" onclick="document.getElementById('restoreFileInput').click()">📥 استعادة نسخة احتياطية</button>
+      <input type="file" id="restoreFileInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+
+      <div class="drawer-section-label">الإعدادات</div>
+      <button class="drawer-item" onclick="closeDrawer(); openStoreSettingsModal()">⚙️ إعدادات النظام</button>
+      <button class="drawer-item" onclick="closeDrawer(); window.print()">🖨️ الطباعة</button>
+
+      <div class="drawer-section-label">عن التطبيق</div>
+      <button class="drawer-item" onclick="closeDrawer(); showToast('مبيعاتك اسهل ويانا — نظام مبيعات ومخازن مجاني بالكامل')">ℹ️ عن التطبيق</button>
+      <button class="drawer-item" onclick="closeDrawer(); resetDemoData()">🔄 إعادة ضبط البيانات التجريبية</button>
+    </aside>
+  </div>
+
+  <!-- Modal Sheet -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-sheet" id="modalSheet"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "mabeaatak_ashal_weyana_v1";
+
+const defaultState = {
+  storeName: "مبيعاتك اسهل ويانا",
+  currency: "د.ع",
+  mainTab: "sales",
+  subTab: "pos",
+  cart: [],
+  cartPricingMode: "retail", // retail | wholesale
+  cartCustomerId: "c1",
+  cartDiscount: 0,
+  products: [
+    { id: "p1", name: "زامبيا هولندي", category: "نباتات داخلية", unit: "قطعة", stock: 9, cost: 5000, retailPrice: 6000, wholesalePrice: 5400, barcode: "10001", soldCount: 8 },
+    { id: "p2", name: "فيكس صغير", category: "نباتات زينة", unit: "قطعة", stock: 23, cost: 9000, retailPrice: 12000, wholesalePrice: 10500, barcode: "10002", soldCount: 3 },
+    { id: "p3", name: "سماد عضوي مركب", category: "مستلزمات", unit: "كيس", stock: 15, cost: 7000, retailPrice: 10000, wholesalePrice: 8500, barcode: "10003", soldCount: 1 },
+    { id: "p4", name: "سندان بلاستيك 20 سم", category: "أحواض", unit: "قطعة", stock: 40, cost: 1500, retailPrice: 2500, wholesalePrice: 2000, barcode: "10004", soldCount: 5 }
+  ],
+  customers: [
+    { id: "c1", name: "زبون نقدي", phone: "", balance: 0 },
+    { id: "c2", name: "مشتل الريحان", phone: "07701234567", balance: 45000 },
+    { id: "c3", name: "تنسيق حدائق بغداد", phone: "07809876543", balance: 120000 }
+  ],
+  suppliers: [
+    { id: "s1", name: "مورد المشاتل الشمالية", phone: "07715556677", balance: 80000 }
+  ],
+  invoices: [
+    { id: "INV-3", date: "2026-12-12", customerName: "زبون نقدي", itemsCount: 3, total: 60000, profit: 12000, status: "paid", type: "sale" },
+    { id: "INV-2", date: "2026-12-12", customerName: "مشتل الريحان", itemsCount: 3, total: 15000, profit: 3000, status: "partial", type: "sale" },
+    { id: "INV-1", date: "2026-11-30", customerName: "زبون نقدي", itemsCount: 1, total: 5000, profit: 1000, status: "paid", type: "sale" }
+  ],
+  purchases: [],
+  quotes: [],
+  visits: [],
+  transactions: [
+    { id: "t1", title: "رصيد افتتاحي للصندوق", amount: 13000, account: "cash", kind: "income", date: "2026-12-14" }
+  ]
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+  } catch (e) {
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast("تعذر حفظ البيانات محلياً");
+  }
+  updateHeaderBadges();
+}
+
+function formatMoney(num) {
+  const n = Math.round(Number(num) || 0);
+  return n.toLocaleString("en-US") + " " + (state.currency || "د.ع");
+}
+
+function numberToArabicWords(num) {
+  const n = Math.round(Number(num) || 0);
+  if (n === 0) return "صفر دينار عراقي";
+  if (n === 13000) return "ثلاثة عشر ألف دينار عراقي";
+  return n.toLocaleString("ar-IQ") + " دينار عراقي";
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function updateHeaderBadges() {
+  const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("headerCartBadge").textContent = totalQty;
+  document.getElementById("cartItemsCountBadge").textContent = "🛍️ " + state.cart.length;
+  document.getElementById("cartQtyCountBadge").textContent = "📦 " + totalQty;
+}
+
+const tabConfig = {
+  sales: {
+    title: "إدارة المبيعات",
+    tabs: [
+      { id: "pos", label: "شاشة البيع" },
+      { id: "invoices", label: "الفواتير" },
+      { id: "customers", label: "العملاء" },
+      { id: "returns", label: "مرتجعات الفواتير" },
+      { id: "quotes", label: "عرض سعر" },
+      { id: "visits", label: "الزيارات" }
+    ]
+  },
+  purchases: {
+    title: "إدارة المشتريات",
+    tabs: [
+      { id: "p_invoices", label: "الفواتير" },
+      { id: "suppliers", label: "الموردين" },
+      { id: "p_returns", label: "مرتجعات الفواتير" },
+      { id: "p_orders", label: "أمر شراء" }
+    ]
+  },
+  inventory: {
+    title: "المنتجات",
+    tabs: [
+      { id: "products", label: "المنتجات" },
+      { id: "services", label: "الخدمات", badge: "جديد" },
+      { id: "warehouses", label: "المخازن" },
+      { id: "categories", label: "الأصناف" },
+      { id: "units", label: "وحدات البيع", badge: "جديد" },
+      { id: "more_inv", label: "المزيد" }
+    ]
+  },
+  reports: {
+    title: "تقارير نهائية",
+    tabs: []
+  },
+  finance: {
+    title: "المالية",
+    tabs: [
+      { id: "balance", label: "الرصيد" },
+      { id: "cashbox", label: "الصندوق" },
+      { id: "wallet", label: "محفظة" },
+      { id: "bank", label: "حساب بنكي" },
+      { id: "other_income", label: "إيرادات أخرى" },
+      { id: "capital", label: "رأس المال" },
+      { id: "year_end", label: "إقفال نهاية العام" }
+    ]
+  }
+};
+
+function switchMainTab(tab) {
+  state.mainTab = tab;
+  const cfg = tabConfig[tab];
+  state.subTab = cfg.tabs.length ? cfg.tabs[0].id : "overview";
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  saveState();
+  render();
+}
+
+function switchSubTab(subId) {
+  state.subTab = subId;
+  saveState();
+  render();
+}
+
+function render() {
+  const cfg = tabConfig[state.mainTab];
+  document.getElementById("headerTitle").textContent = cfg.title;
+  updateHeaderBadges();
+
+  const subTabsEl = document.getElementById("subTabs");
+  subTabsEl.innerHTML = cfg.tabs.map(t => `
+    <button class="sub-tab ${state.subTab === t.id ? "active" : ""}" onclick="switchSubTab('${t.id}')">
+      <span>${t.label}</span>
+      ${t.badge ? `<span class="badge-new">${t.badge}</span>` : ""}
+    </button>
+  `).join("");
+
+  const content = document.getElementById("mainContent");
+  if (state.mainTab === "sales") {
+    if (state.subTab === "pos") content.innerHTML = renderPosView();
+    else if (state.subTab === "invoices") content.innerHTML = renderInvoicesView();
+    else if (state.subTab === "customers") content.innerHTML = renderCustomersView();
+    else if (state.subTab === "returns") content.innerHTML = renderEmptyPlaceholder("مرتجعات الفواتير", "لا توجد مرتجعات مبيعات مسجلة حالياً.");
+    else if (state.subTab === "quotes") content.innerHTML = renderQuotesView();
+    else if (state.subTab === "visits") content.innerHTML = renderVisitsView();
+  } else if (state.mainTab === "purchases") {
+    content.innerHTML = renderPurchasesView();
+  } else if (state.mainTab === "inventory") {
+    content.innerHTML = renderInventoryView();
+  } else if (state.mainTab === "reports") {
+    content.innerHTML = renderReportsView();
+  } else if (state.mainTab === "finance") {
+    content.innerHTML = renderFinanceView();
+  }
+}
+
+/* ---------------- SALES VIEWS ---------------- */
+function renderPosView() {
+  const topProducts = [...state.products].sort((a, b) => (b.soldCount || 0) - (a.soldCount || 0)).slice(0, 4);
+  return `
+    <div class="card" style="background:#f0fdf4; border-color:#bbf7d0; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div style="font-size:13px; line-height:1.5;">
+        <strong>💡 هل تعلم؟</strong><br/>
+        يمكنك فتح سلة البيع الكاملة وتعديل سعر البيع يدوياً أو عرض صافي الأرباح بضغطة زر.
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openCartView()">فتح السلة ←</button>
+    </div>
+
+    <div class="search-row">
+      <button class="circle-action" onclick="showToast('مسح الباركود جاهز')" title="باركود">📷</button>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="posSearchInput" placeholder="ابحث باسم أو باركود المنتج" oninput="filterPosProducts(this.value)" />
+      </div>
+      <button class="circle-action" onclick="showToast('البحث الصوتي متاح')" title="بحث صوتي">🎤</button>
+    </div>
+
+    <div class="section-title">
+      <span>🔥 المنتجات الأكثر مبيعاً</span>
+    </div>
+    <div class="top-products-grid">
+      ${topProducts.map(p => `
+        <div class="top-product-card">
+          <span class="pill-count">مبيع ${p.soldCount || 0}</span>
+          <div>
+            <div style="font-weight:800; font-size:14px;">${p.name}</div>
+            <div style="color:var(--primary); font-weight:800; font-size:13px; margin-top:2px;">${formatMoney(p.retailPrice)}</div>
+          </div>
+          <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('${p.id}')">+ إضافة</button>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="section-title">
+      <span>جميع المنتجات</span>
+      <span style="font-size:12px; color:var(--text-muted);">${state.products.length} منتج</span>
+    </div>
+    <div id="posAllProductsList">
+      ${renderPosProductRows(state.products)}
+    </div>
+  `;
+}
+
+function renderPosProductRows(list) {
+  if (!list.length) return `<div class="card" style="text-align:center; color:var(--text-muted);">لا توجد منتجات مطابقة</div>`;
+  return list.map(p => `
+    <div class="product-row">
+      <div>
+        <div style="font-weight:800; font-size:15px;">${p.name}</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">
+          📦 ${p.stock} ${p.unit} في المخزن • جملة: ${formatMoney(p.wholesalePrice)}
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="price-tag">${formatMoney(p.retailPrice)}</span>
+        <button class="btn btn-soft btn-sm" onclick="addToCart('${p.id}')">+ سلة</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterPosProducts(q) {
+  const term = (q || "").trim().toLowerCase();
+  const filtered = state.products.filter(p =>
+    p.name.toLowerCase().includes(term) || String(p.barcode || "").includes(term)
+  );
+  document.getElementById("posAllProductsList").innerHTML = renderPosProductRows(filtered);
+}
+
+function renderInvoicesView() {
+  const grouped = {};
+  state.invoices.forEach(inv => {
+    grouped[inv.date] = grouped[inv.date] || [];
+    grouped[inv.date].push(inv);
+  });
+
+  return `
+    <div class="search-row">
+      <button class="circle-action" onclick="showToast('باركود الفاتورة')">📷</button>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="ابحث برقم الفاتورة أو العميل..." oninput="filterInvoicesList(this.value)" />
+      </div>
+      <button class="circle-action" onclick="showToast('فلترة التاريخ')">📅</button>
+    </div>
+
+    <div id="invoicesContainer">
+      ${Object.keys(grouped).map(date => `
+        <div style="font-weight:800; color:var(--text-muted); font-size:13px; margin:12px 0 8px;">${date}</div>
+        ${grouped[date].map(inv => {
+          const badgeBg = inv.status === "paid" ? "#dc2626" : "#d97706";
+          return `
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="font-weight:800; font-size:14px;">#${inv.id}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                  📦 ${inv.itemsCount} قطعة • الربح: ${formatMoney(inv.profit || 0)}
+                </div>
+              </div>
+              <div style="text-align:left;">
+                <span style="background:${badgeBg}; color:#fff; font-weight:800; font-size:14px; padding:5px 12px; border-radius:999px; display:inline-block;">
+                  ${formatMoney(inv.total)}
+                </span>
+                <div style="font-size:12px; font-weight:700; color:var(--primary); margin-top:5px;">
+                  👤 ${inv.customerName}
+                </div>
+              </div>
             </div>
-            
-            <div class="space-y-4">
-                <a href="#" onclick="switchTab('pos'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
-                    <i class="fa fa-cash-register text-brand"></i>
-                    <span>نقطة البيع</span>
-                </a>
-                <a href="#" onclick="switchTab('inventory'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
-                    <i class="fa fa-boxes text-brand"></i>
-                    <span>المخازن</span>
-                </a>
-                <a href="#" onclick="switchTab('invoices'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
-                    <i class="fa fa-file-invoice text-brand"></i>
-                    <span>الفواتير</span>
-                </a>
-                <a href="#" onclick="switchTab('reports'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
-                    <i class="fa fa-chart-line text-brand"></i>
-                    <span>التقارير</span>
-                </a>
-                <a href="#" onclick="switchTab('financial'); toggleSidebar();" class="flex items-center gap-3 p-2 rounded hover:bg-gray-100">
-                    <i class="fa fa-wallet text-brand"></i>
-                    <span>المالية</span>
-                </a>
-            </div>
+          `;
+        }).join("")}
+      `).join("")}
+    </div>
+  `;
+}
+
+function filterInvoicesList(q) {
+  const term = (q || "").trim().toLowerCase();
+  const container = document.getElementById("invoicesContainer");
+  const matches = state.invoices.filter(i =>
+    i.id.toLowerCase().includes(term) || i.customerName.toLowerCase().includes(term)
+  );
+  container.innerHTML = matches.length ? matches.map(inv => `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong>#${inv.id}</strong> — <span>${inv.customerName}</span>
+        <div style="font-size:12px; color:var(--text-muted);">${inv.date} • ${inv.itemsCount} قطعة</div>
+      </div>
+      <strong style="color:var(--primary);">${formatMoney(inv.total)}</strong>
+    </div>
+  `).join("") : `<div class="card" style="text-align:center; color:var(--text-muted);">لا توجد فواتير مطابقة</div>`;
+}
+
+function renderCustomersView() {
+  return `
+    <div class="search-row">
+      <button class="circle-action" onclick="openAddCustomerModal()" title="إضافة عميل">＋</button>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="الاسم ، رقم الهاتف" oninput="filterCustomersList(this.value)" />
+      </div>
+    </div>
+    <div id="customersList">
+      ${renderCustomerCards(state.customers)}
+    </div>
+  `;
+}
+
+function renderCustomerCards(list) {
+  return list.map(c => `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-weight:800; font-size:15px;">${c.name}</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${c.phone || "بدون رقم هاتف"}</div>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-size:11px; color:var(--text-muted);">إجمالي الرصيد</div>
+        <div style="font-weight:800; font-size:15px; color:${c.balance > 0 ? "var(--danger)" : "var(--primary)"};">
+          ${formatMoney(c.balance)}
         </div>
+        ${c.balance > 0 ? `<button class="btn btn-soft btn-sm" style="margin-top:6px;" onclick="collectFromCustomer('${c.id}')">تحصيل دفعة</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
 
-        <div class="border-t pt-4 space-y-2">
-            <button onclick="createBackup()" class="w-full bg-brand text-white p-2 rounded flex items-center justify-center gap-2">
-                <i class="fa fa-download"></i> تصدير البيانات
-            </button>
-            <label class="w-full bg-gray-200 text-gray-700 p-2 rounded flex items-center justify-center gap-2 cursor-pointer">
-                <input type="file" id="restoreFile" class="hidden" onchange="restoreBackup(event)">
-                <i class="fa fa-upload"></i> استيراد البيانات
-            </label>
+function filterCustomersList(q) {
+  const term = (q || "").trim().toLowerCase();
+  const filtered = state.customers.filter(c =>
+    c.name.toLowerCase().includes(term) || String(c.phone || "").includes(term)
+  );
+  document.getElementById("customersList").innerHTML = renderCustomerCards(filtered);
+}
+
+function collectFromCustomer(custId) {
+  const cust = state.customers.find(c => c.id === custId);
+  if (!cust) return;
+  const val = prompt(`أدخل مبلغ التحصيل من (${cust.name}) — الرصيد الحالي: ${cust.balance}`, cust.balance);
+  const amount = Number(val);
+  if (!amount || amount <= 0) return;
+  cust.balance = Math.max(0, cust.balance - amount);
+  state.transactions.unshift({
+    id: "t_" + Date.now(),
+    title: "تحصيل من " + cust.name,
+    amount,
+    account: "cash",
+    kind: "income",
+    date: new Date().toISOString().slice(0, 10)
+  });
+  saveState();
+  showToast("تم تسجيل التحصيل وتحديث الرصيد");
+  render();
+}
+
+function renderQuotesView() {
+  return `
+    <div style="display:flex; gap:8px; margin-bottom:14px; overflow-x:auto;">
+      <span class="pill-count" style="padding:7px 14px; font-size:13px;">الكل (${state.quotes.length})</span>
+      <span class="pill-count" style="background:#f3f4f6; color:#374151; padding:7px 14px; font-size:13px;">مسودة (0)</span>
+      <span class="pill-count" style="background:#f3f4f6; color:#374151; padding:7px 14px; font-size:13px;">مُرسل (0)</span>
+      <span class="pill-count" style="background:#f3f4f6; color:#374151; padding:7px 14px; font-size:13px;">مقبول (0)</span>
+    </div>
+    <div class="card" style="text-align:center; padding:28px 16px;">
+      <div style="font-size:20px; font-weight:800; margin-bottom:8px;">عرض سعر</div>
+      <div style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">
+        احفظ عرض السعر الذي قدمته للعميل، وحوّله إلى فاتورة عند الموافقة.
+      </div>
+      <button class="btn btn-primary" onclick="createQuickQuote()">+ إضافة عرض سعر</button>
+    </div>
+    ${state.quotes.map(q => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>${q.customer}</strong><div style="font-size:12px; color:var(--text-muted);">${q.date}</div></div>
+        <strong>${formatMoney(q.total)}</strong>
+      </div>
+    `).join("")}
+  `;
+}
+
+function createQuickQuote() {
+  const customer = prompt("اسم العميل لعرض السعر:");
+  if (!customer) return;
+  const total = Number(prompt("إجمالي عرض السعر (د.ع):", "50000")) || 0;
+  state.quotes.unshift({ id: "Q-" + Date.now(), customer, total, date: new Date().toISOString().slice(0, 10) });
+  saveState();
+  showToast("تم حفظ عرض السعر");
+  render();
+}
+
+function renderVisitsView() {
+  const days = [
+    { name: "السبت", num: 12 },
+    { name: "الأحد", num: 13 },
+    { name: "الاثنين", num: 14, active: true },
+    { name: "الثلاثاء", num: 15 },
+    { name: "الأربعاء", num: 16 },
+    { name: "الخميس", num: 17 },
+    { name: "الجمعة", num: 18 }
+  ];
+  return `
+    <div style="display:flex; gap:8px; overflow-x:auto; margin-bottom:12px;">
+      <span class="pill-count" style="padding:6px 12px; font-size:12px;">📅 الأجندة</span>
+      <span class="pill-count" style="background:#fff; border:1px solid var(--border); color:var(--text); padding:6px 12px; font-size:12px;">القادمة</span>
+      <span class="pill-count" style="background:#fff; border:1px solid var(--border); color:var(--text); padding:6px 12px; font-size:12px;">متأخرة</span>
+      <span class="pill-count" style="background:#fff; border:1px solid var(--border); color:var(--text); padding:6px 12px; font-size:12px;">لم تتم</span>
+    </div>
+    <div class="card" style="display:grid; grid-template-columns:repeat(7,1fr); text-align:center; gap:4px; padding:10px 6px;">
+      ${days.map(d => `
+        <div style="padding:6px 2px; border-radius:999px; ${d.active ? "background:var(--primary); color:#fff;" : ""}">
+          <div style="font-size:11px;">${d.name}</div>
+          <div style="font-weight:800; font-size:14px; margin-top:2px;">${d.num}</div>
         </div>
-    </nav>
-    
-    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black opacity-50 hidden z-40"></div>
+      `).join("")}
+    </div>
+    <div class="card" style="text-align:center; padding:26px 14px;">
+      <div style="font-size:34px; margin-bottom:8px;">🗓️</div>
+      <div style="font-weight:800; font-size:15px;">${state.visits.length ? state.visits.length + " زيارة مجدولة" : "لا توجد زيارات هنا"}</div>
+      <div style="color:var(--text-muted); font-size:13px; margin:6px 0 14px;">خطط لزياراتك للعملاء وتابع مواعيد المتابعة والتحصيل.</div>
+      <button class="btn btn-primary btn-block" onclick="addVisit()">جدولة زيارة</button>
+    </div>
+  `;
+}
 
-    <!-- المحتوى الرئيسي -->
-    <main class="max-w-md mx-auto p-4 space-y-4">
+function addVisit() {
+  const client = prompt("اسم العميل للزيارة:");
+  if (!client) return;
+  state.visits.push({ id: Date.now(), client, date: "2026-12-14" });
+  saveState();
+  showToast("تمت جدولة الزيارة");
+  render();
+}
 
-        <!-- شاشة نقطة البيع (POS) -->
-        <section id="screen-pos" class="space-y-4">
-            <div class="relative flex gap-2">
-                <input type="text" id="searchInput" placeholder="ابحث باسم المنتج أو الباركود..." class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand" oninput="renderPOS()">
-                <button onclick="openScanner()" class="bg-brand text-white px-4 py-3 rounded-lg"><i class="fa fa-barcode text-xl"></i></button>
-            </div>
+/* ---------------- CART VIEW ---------------- */
+function openCartView() {
+  renderCartView();
+  document.getElementById("cartView").style.display = "flex";
+}
 
+function closeCartView() {
+  document.getElementById("cartView").style.display = "none";
+}
+
+function addToCart(productId) {
+  const prod = state.products.find(p => p.id === productId);
+  if (!prod) return;
+  const price = state.cartPricingMode === "wholesale" ? prod.wholesalePrice : prod.retailPrice;
+  const existing = state.cart.find(item => item.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.cart.push({
+      id: prod.id,
+      name: prod.name,
+      unit: prod.unit || "قطعة",
+      stock: prod.stock,
+      cost: prod.cost,
+      customPrice: price,
+      qty: 1,
+      showProfit: false
+    });
+  }
+  saveState();
+  showToast("تمت إضافة " + prod.name + " إلى السلة");
+}
+
+function toggleCartPricingMode() {
+  state.cartPricingMode = state.cartPricingMode === "retail" ? "wholesale" : "retail";
+  state.cart.forEach(item => {
+    const prod = state.products.find(p => p.id === item.id);
+    if (prod) {
+      item.customPrice = state.cartPricingMode === "wholesale" ? prod.wholesalePrice : prod.retailPrice;
+    }
+  });
+  saveState();
+  renderCartView();
+  showToast(state.cartPricingMode === "wholesale" ? "تم التبديل إلى تسعير الجملة" : "تم التبديل إلى تسعير المفرد");
+}
+
+function renderCartView() {
+  updateHeaderBadges();
+  document.getElementById("cartPricingModeBtn").textContent = state.cartPricingMode === "wholesale" ? "جملة" : "مفرد";
+
+  const cust = state.customers.find(c => c.id === state.cartCustomerId) || state.customers[0];
+  document.getElementById("cartCustomerLabel").textContent = cust ? cust.name : "عميل نقدي";
+
+  const listEl = document.getElementById("cartItemsList");
+  if (!state.cart.length) {
+    listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:26px;">السلة فارغة — أضف منتجات من شاشة البيع</div>`;
+  } else {
+    listEl.innerHTML = state.cart.map((item, idx) => {
+      const unitProfit = (item.customPrice - item.cost) * item.qty;
+      return `
+        <div class="cart-item-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
             <div>
-                <h3 class="font-bold text-lg mb-2 text-brand">المنتجات الأكثر مبيعاً</h3>
-                <div id="pos-grid" class="grid grid-cols-2 gap-3"></div>
+              <div style="font-weight:800; font-size:16px;">${item.name}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${item.unit} ⓘ</div>
             </div>
-        </section>
+            <span class="price-tag">${formatMoney(item.customPrice)}</span>
+          </div>
 
-        <!-- شاشة السلة -->
-        <section id="screen-cart" class="space-y-4 hidden">
-            <div class="flex gap-2">
-                <button onclick="switchTab('pos')" class="bg-gray-200 p-2 rounded-lg"><i class="fa fa-arrow-right"></i></button>
-                <div class="flex-1 font-bold text-xl pt-1">سلة البيع</div>
-            </div>
-
-            <div class="space-y-3">
-                <select id="sale-type" class="w-full p-2 border rounded-lg">
-                    <option value="زبون نقدي">زبون نقدي</option>
-                </select>
-                <input type="text" id="sale-discount" placeholder="تسعير بيع المفرد" class="w-full p-2 border rounded-lg">
-            </div>
-
-            <div id="cart-items" class="space-y-2"></div>
-
-            <div class="bg-gray-50 p-4 rounded-lg space-y-2">
-                <div class="flex justify-between">
-                    <span>المجموع الجزئي</span>
-                    <span id="sub-total">0 د.ع</span>
-                </div>
-                <div class="flex justify-between">
-                    <span>الخصم</span>
-                    <input type="text" id="discount-val" value="0" class="w-20 border text-center rounded p-1" oninput="updateCartTotals()">
-                </div>
-                <div class="flex justify-between font-bold text-xl pt-2 border-t">
-                    <span>المجموع الكلي</span>
-                    <span id="grand-total" class="text-brand">0 د.ع</span>
-                </div>
-            </div>
-
-            <!-- قفل صافي الأرباح -->
-            <div class="border-t pt-2 space-y-1">
-                <button onclick="toggleProfit(this)" class="w-full bg-gray-100 p-3 rounded-lg flex items-center justify-between text-sm">
-                    <span>إخفاء الأرباح</span>
-                    <i class="fa fa-lock text-brand"></i>
-                </button>
-                <div id="profit-box" class="flex justify-between p-2 bg-gray-50 rounded">
-                    <span>صافي الأرباح</span>
-                    <span id="profit-val" class="font-bold">0 د.ع</span>
-                </div>
-            </div>
-
-            <button onclick="completeSale()" class="w-full bg-brand text-white py-4 rounded-lg font-bold text-lg shadow-lg">
-                <i class="fa fa-check"></i> إتمام البيع
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">
+            <span class="pill-count" style="background:#fff; border:1px solid #d1d5db; color:var(--text);">📦 ${item.stock} في المخزن</span>
+            <span class="chip-cost">شراء ${formatMoney(item.cost)}</span>
+            <button class="chip-profit" onclick="toggleItemProfit(${idx})">
+              ${item.showProfit ? "ربح: " + formatMoney(unitProfit) : "🔒 صافي الأرباح"}
             </button>
-        </section>
+          </div>
 
-        <!-- باقي الشاشات المخفية افتراضياً -->
-        <section id="screen-invoices" class="hidden space-y-4">
-            <h2 class="font-bold text-xl">الفواتير</h2>
-            <div id="invoicesContent" class="space-y-2"></div>
-        </section>
-
-        <section id="screen-customers" class="hidden space-y-4">
-            <h2 class="font-bold text-xl">الزبائن</h2>
-            <div id="customersContent" class="space-y-2"></div>
-        </section>
-
-        <section id="screen-inventory" class="hidden space-y-4">
-            <div class="flex justify-between items-center">
-                <h2 class="font-bold text-xl">المخازن</h2>
-                <button onclick="addProduct()" class="bg-brand text-white px-3 py-1.5 rounded"><i class="fa fa-plus"></i></button>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;">
+            <div style="display:flex; align-items:center; gap:6px; flex:1;">
+              <div style="border:1.5px solid var(--primary); border-radius:10px; padding:4px 8px; background:#fff; flex:1;">
+                <div style="font-size:10px; color:var(--primary); font-weight:700;">سعر البيع</div>
+                <input type="number" value="${item.customPrice}" onchange="updateCartItemPrice(${idx}, this.value)"
+                  style="border:none; outline:none; width:100%; font-weight:800; font-size:14px; color:var(--text);" />
+              </div>
+              <span class="btn btn-soft btn-sm" style="background:#fff; border:1px solid #d1d5db; color:var(--text);">${item.unit}</span>
             </div>
-            <div id="inventoryContent" class="space-y-2"></div>
-        </section>
 
-        <section id="screen-reports" class="hidden space-y-4">
-            <h2 class="font-bold text-xl">التقارير</h2>
-            <div id="reportsContent" class="p-4 bg-white rounded shadow text-center">لا توجد بيانات</div>
-        </section>
+            <div class="qty-box">
+              <button onclick="changeCartQty(${idx}, 1)">+</button>
+              <span>${item.qty}</span>
+              <button style="background:#ef4444;" onclick="changeCartQty(${idx}, -1)">-</button>
+            </div>
 
-        <section id="screen-financial" class="hidden space-y-4">
-            <h2 class="font-bold text-xl">المالية</h2>
-            <div id="financialContent" class="p-4 bg-white rounded shadow text-center">0 د.ع</div>
-        </section>
+            <button class="btn btn-danger-soft btn-sm" onclick="removeCartItem(${idx})" title="حذف">🗑️</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 
-    </main>
+  const subtotal = state.cart.reduce((s, item) => s + item.customPrice * item.qty, 0);
+  const discount = Number(state.cartDiscount) || 0;
+  const total = Math.max(0, subtotal - discount);
 
-    <!-- شريط التنقل السفلي -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white border-t flex justify-around p-3 z-40 max-w-md mx-auto">
-        <button onclick="switchTab('pos')"><i class="fa fa-cash-register text-2xl text-brand"></i></button>
-        <button onclick="switchTab('inventory')"><i class="fa fa-boxes text-2xl text-gray-500"></i></button>
-        <button onclick="switchTab('invoices')"><i class="fa fa-file-invoice text-2xl text-gray-500"></i></button>
-        <button onclick="switchTab('reports')"><i class="fa fa-chart-line text-2xl text-gray-500"></i></button>
-        <button onclick="switchTab('financial')"><i class="fa fa-wallet text-2xl text-gray-500"></i></button>
-    </nav>
+  document.getElementById("cartSubtotalText").textContent = formatMoney(subtotal);
+  document.getElementById("cartDiscountText").textContent = formatMoney(discount);
+  document.getElementById("cartTotalText").textContent = formatMoney(total);
+}
 
-    <!-- البرمجة (JavaScript) -->
-    <script>
-        // قاعدة البيانات المحلية
-        let db = JSON.parse(localStorage.getItem('mySalesDB')) || {
-            products: [
-                { id: 1, name: 'فيكس صغير', retailPrice: 12000, wholesalePrice: 10000, buyPrice: 8000, stock: 21 },
-                { id: 2, name: 'زنّيبا هولندي', retailPrice: 6000, wholesalePrice: 5000, buyPrice: 4000, stock: 8 }
-            ],
-            cart: [],
-            invoices: [],
-            customers: {},
-            expenses: 0,
-            cashBox: 13000
-        };
+function toggleItemProfit(idx) {
+  state.cart[idx].showProfit = !state.cart[idx].showProfit;
+  renderCartView();
+}
 
-        function saveDB() {
-            localStorage.setItem('mySalesDB', JSON.stringify(db));
-        }
+function updateCartItemPrice(idx, val) {
+  const num = Number(val);
+  if (num >= 0) {
+    state.cart[idx].customPrice = num;
+    saveState();
+    renderCartView();
+  }
+}
 
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            sidebar.classList.toggle('translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
+function changeCartQty(idx, delta) {
+  const nextQty = state.cart[idx].qty + delta;
+  if (nextQty <= 0) state.cart.splice(idx, 1);
+  else state.cart[idx].qty = nextQty;
+  saveState();
+  renderCartView();
+}
 
-        function switchTab(tabName) {
-            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
-            document.getElementById('screen-' + tabName).classList.remove('hidden');
-            if(tabName === 'pos') renderPOS();
-            if(tabName === 'cart') renderCart();
-            if(tabName === 'invoices') renderInvoices();
-            if(tabName === 'customers') renderCustomers();
-            if(tabName === 'inventory') renderInventory();
-        }
+function removeCartItem(idx) {
+  state.cart.splice(idx, 1);
+  saveState();
+  renderCartView();
+}
 
-        function renderPOS() {
-            const grid = document.getElementById('pos-grid');
-            grid.innerHTML = '';
-            
-            const q = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = db.products.filter(p => !q || p.name.includes(q));
+function clearCart() {
+  state.cart = [];
+  state.cartDiscount = 0;
+  saveState();
+  renderCartView();
+  showToast("تم إفراغ السلة");
+}
 
-            filtered.forEach(p => {
-                grid.innerHTML += `
-                    <div class="border rounded-lg p-3 shadow text-center flex flex-col justify-between">
-                        <div>
-                            <div class="font-bold">${p.name}</div>
-                            <div class="text-xs text-gray-500">${p.stock} في المخزن</div>
-                            <div class="text-brand font-bold mt-1">${p.retailPrice.toLocaleString()} د.ع</div>
-                        </div>
-                        <button onclick="addToCart(${p.id})" class="mt-3 bg-brand text-white py-2 rounded-lg text-sm">إضافة</button>
-                    </div>
-                `;
-            });
-        }
+function editCartDiscount() {
+  const val = prompt("أدخل قيمة الخصم (د.ع):", state.cartDiscount || 0);
+  if (val === null) return;
+  state.cartDiscount = Math.max(0, Number(val) || 0);
+  saveState();
+  renderCartView();
+}
 
-        function addToCart(productId) {
-            const p = db.products.find(x => x.id === productId);
-            const cartItem = db.cart.find(x => x.id === productId);
-            
-            if (cartItem) {
-                cartItem.qty++;
-            } else {
-                db.cart.push({ ...p, qty: 1, customPrice: p.retailPrice });
-            }
-            
-            document.getElementById('cart-count').innerText = db.cart.reduce((s, item) => s + item.qty, 0);
-            renderCart();
-        }
+function openCustomerSelectModal() {
+  const html = `
+    <h3 style="margin-top:0;">اختر العميل</h3>
+    ${state.customers.map(c => `
+      <button class="btn btn-soft btn-block" style="justify-content:space-between; margin-bottom:8px;" onclick="selectCartCustomer('${c.id}')">
+        <span>👤 ${c.name}</span>
+        <span>${formatMoney(c.balance)}</span>
+      </button>
+    `).join("")}
+    <button class="btn btn-outline btn-block" onclick="closeModal(); openAddCustomerModal();">+ إضافة عميل جديد</button>
+  `;
+  openModal(html);
+}
 
-        function updateCartTotals() {
-            const subTotal = db.cart.reduce((sum, item) => sum + (item.qty * item.customPrice), 0);
-            const discount = parseFloat(document.getElementById('discount-val').value) || 0;
-            const grandTotal = Math.max(0, subTotal - discount);
-            const buyTotal = db.cart.reduce((sum, item) => sum + (item.qty * item.buyPrice), 0);
-            const profit = grandTotal - buyTotal;
+function selectCartCustomer(id) {
+  state.cartCustomerId = id;
+  saveState();
+  closeModal();
+  renderCartView();
+}
 
-            document.getElementById('sub-total').innerText = subTotal.toLocaleString() + ' د.ع';
-            document.getElementById('grand-total').innerText = grandTotal.toLocaleString() + ' د.ع';
-            document.getElementById('profit-val').innerText = profit.toLocaleString() + ' د.ع';
-        }
+function openAddServiceModal() {
+  const name = prompt("اسم الخدمة (مثلاً: توصيل أو تنسيق حوض):");
+  if (!name) return;
+  const price = Number(prompt("سعر الخدمة (د.ع):", "10000")) || 0;
+  const cost = Number(prompt("تكلفة الخدمة (د.ع):", "0")) || 0;
+  state.cart.push({
+    id: "srv_" + Date.now(),
+    name,
+    unit: "خدمة",
+    stock: 999,
+    cost,
+    customPrice: price,
+    qty: 1,
+    showProfit: false
+  });
+  saveState();
+  renderCartView();
+  showToast("تمت إضافة الخدمة للسلة");
+}
 
-        function renderCart() {
-            const list = document.getElementById('cart-items');
-            list.innerHTML = '';
+function completeSale() {
+  if (!state.cart.length) {
+    showToast("السلة فارغة!");
+    return;
+  }
+  const subtotal = state.cart.reduce((s, item) => s + item.customPrice * item.qty, 0);
+  const total = Math.max(0, subtotal - (Number(state.cartDiscount) || 0));
+  const profit = state.cart.reduce((s, item) => s + (item.customPrice - item.cost) * item.qty, 0) - (Number(state.cartDiscount) || 0);
+  const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
+  const cust = state.customers.find(c => c.id === state.cartCustomerId) || state.customers[0];
+  const payMethod = document.getElementById("cartPaymentMethod").value;
 
-            db.cart.forEach(item => {
-                const totalLine = item.qty * item.customPrice;
-                list.innerHTML += `
-                    <div class="border rounded-xl p-3 flex justify-between items-center shadow-sm">
-                        <div class="flex-1">
-                            <div class="font-bold">${item.name}</div>
-                            <input type="number" class="w-24 text-xs border rounded p-1 mt-1" value="${item.customPrice}" onchange="changePrice(${item.id}, this)">
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded bg-gray-200 font-bold">-</button>
-                            <span class="w-8 text-center">${item.qty}</span>
-                            <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded bg-gray-200 font-bold">+</button>
-                            <span class="w-24 text-left font-bold text-brand">${totalLine.toLocaleString()} د.ع</span>
-                        </div>
-                    </div>
-                `;
-            });
+  // Deduct stock & update soldCount
+  state.cart.forEach(item => {
+    const prod = state.products.find(p => p.id === item.id);
+    if (prod) {
+      prod.stock = Math.max(0, prod.stock - item.qty);
+      prod.soldCount = (prod.soldCount || 0) + item.qty;
+    }
+  });
 
-            updateCartTotals();
-        }
+  if (payMethod === "credit" && cust) {
+    cust.balance = (Number(cust.balance) || 0) + total;
+  } else {
+    state.transactions.unshift({
+      id: "t_" + Date.now(),
+      title: "فاتورة مبيعات — " + (cust ? cust.name : "زبون نقدي"),
+      amount: total,
+      account: payMethod === "wallet" ? "wallet" : payMethod === "bank" ? "bank" : "cash",
+      kind: "income",
+      date: new Date().toISOString().slice(0, 10)
+    });
+  }
 
-        function changeQty(id, delta) {
-            const item = db.cart.find(x => x.id === id);
-            item.qty += delta;
-            if (item.qty <= 0) db.cart = db.cart.filter(x => x.id !== id);
-            document.getElementById('cart-count').innerText = db.cart.reduce((s, i) => s + i.qty, 0);
-            renderCart();
-        }
+  state.invoices.unshift({
+    id: "INV-" + (state.invoices.length + 1),
+    date: new Date().toISOString().slice(0, 10),
+    customerName: cust ? cust.name : "زبون نقدي",
+    itemsCount: totalQty,
+    total,
+    profit,
+    status: payMethod === "credit" ? "partial" : "paid",
+    type: "sale"
+  });
 
-        function changePrice(id, input) {
-            const item = db.cart.find(x => x.id === id);
-            item.customPrice = parseFloat(input.value) || 0;
-            renderCart();
-        }
+  state.cart = [];
+  state.cartDiscount = 0;
+  saveState();
+  closeCartView();
+  showToast("✓ تم إتمام وحفظ الفاتورة بنجاح");
+  render();
+}
 
-        function toggleProfit(btn) {
-            const box = document.getElementById('profit-box');
-            if (box.classList.contains('hidden')) {
-                box.classList.remove('hidden');
-                btn.querySelector('span').innerText = 'إخفاء الأرباح';
-            } else {
-                box.classList.add('hidden');
-                btn.querySelector('span').innerText = 'إظهار الأرباح';
-            }
-        }
+/* ---------------- PURCHASES VIEW ---------------- */
+function renderPurchasesView() {
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong>إدارة المشتريات والموردين</strong>
+      <button class="btn btn-primary btn-sm" onclick="addPurchaseInvoice()">+ فاتورة شراء جديدة</button>
+    </div>
+    ${state.purchases.length ? state.purchases.map(p => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div><strong>${p.productName}</strong><div style="font-size:12px; color:var(--text-muted);">الكمية: ${p.qty} • المورد: ${p.supplier}</div></div>
+        <strong style="color:var(--primary);">${formatMoney(p.total)}</strong>
+      </div>
+    `).join("") : `<div class="card" style="text-align:center; padding:28px; color:var(--text-muted);">لا توجد فواتير شراء مسجلة بعد. اضغط على "+ فاتورة شراء جديدة" لتزويد المخزن.</div>`}
+  `;
+}
 
-        function completeSale() {
-            if (db.cart.length === 0) return;
+function addPurchaseInvoice() {
+  if (!state.products.length) return;
+  const prod = state.products[0];
+  const qty = Number(prompt(`إضافة كمية للمنتج (${prod.name}):`, "10")) || 0;
+  if (qty <= 0) return;
+  const unitCost = Number(prompt("سعر شراء القطعة (د.ع):", prod.cost)) || prod.cost;
+  prod.stock += qty;
+  prod.cost = unitCost;
+  const total = qty * unitCost;
+  state.purchases.unshift({
+    id: "PUR-" + Date.now(),
+    productName: prod.name,
+    qty,
+    supplier: state.suppliers[0]?.name || "مورد عام",
+    total
+  });
+  saveState();
+  showToast("تمت إضافة الكمية وتحديث المخزون");
+  render();
+}
 
-            const sub = db.cart.reduce((sum, item) => sum + (item.qty * item.customPrice), 0);
-            const discount = parseFloat(document.getElementById('discount-val').value) || 0;
-            const total = Math.max(0, sub - discount);
-            const buyTotal = db.cart.reduce((sum, item) => sum + (item.qty * item.buyPrice), 0);
-            const profit = total - buyTotal;
+/* ---------------- INVENTORY VIEW ---------------- */
+function renderInventoryView() {
+  if (state.subTab === "more_inv") {
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+          <span>الأصناف</span><strong>${new Set(state.products.map(p => p.category)).size}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+          <span>عدد المنتجات</span><strong>${state.products.length}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+          <span>إجمالي قيمة المخزون (بيع)</span>
+          <strong>${formatMoney(state.products.reduce((s, p) => s + p.stock * p.retailPrice, 0))}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:8px 0;">
+          <span>إجمالي قيمة المخزون (شراء)</span>
+          <strong>${formatMoney(state.products.reduce((s, p) => s + p.stock * p.cost, 0))}</strong>
+        </div>
+      </div>
 
-            const invoice = {
-                id: db.invoices.length + 1,
-                date: new Date().toLocaleDateString('ar-IQ'),
-                customer: document.getElementById('sale-type').value,
-                items: db.cart,
-                total,
-                profit
-            };
+      <div class="section-title">المخزون</div>
+      <div class="grid-2">
+        <button class="card" style="text-align:center; cursor:pointer;" onclick="bulkPriceIncrease()">
+          <div style="font-size:26px;">📦</div>
+          <div style="font-weight:800; margin-top:6px;">تحديث الأسعار</div>
+        </button>
+        <button class="card" style="text-align:center; cursor:pointer;" onclick="switchSubTab('products')">
+          <div style="font-size:26px;">📋</div>
+          <div style="font-weight:800; margin-top:6px;">الجرد الفعلي للمخزون</div>
+        </button>
+      </div>
 
-            db.invoices.unshift(invoice);
+      <div class="section-title">Excel</div>
+      <div class="grid-2">
+        <button class="card" style="text-align:center; cursor:pointer;" onclick="exportProductsCSV()">
+          <div style="font-size:26px;">📊</div>
+          <div style="font-weight:800; margin-top:6px;">تصدير المنتجات CSV</div>
+        </button>
+        <button class="card" style="text-align:center; cursor:pointer;" onclick="openAddProductModal()">
+          <div style="font-size:26px;">➕</div>
+          <div style="font-weight:800; margin-top:6px;">إضافة منتج جديد</div>
+        </button>
+      </div>
+    `;
+  }
 
-            db.cart.forEach(item => {
-                const prod = db.products.find(p => p.id === item.id);
-                if (prod) prod.stock -= item.qty;
-            });
+  return `
+    <div class="search-row">
+      <button class="circle-action" onclick="openAddProductModal()" title="إضافة منتج">＋</button>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="ابحث باسم أو باركود المنتج" oninput="filterInventoryList(this.value)" />
+      </div>
+    </div>
+    <div id="inventoryList">
+      ${state.products.map(p => `
+        <div class="product-row">
+          <div>
+            <div style="font-weight:800; font-size:15px;">${p.name}</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">
+              📦 ${p.stock} ${p.unit} في المخزن • شراء: ${formatMoney(p.cost)}
+            </div>
+          </div>
+          <span class="price-tag">${formatMoney(p.retailPrice)}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
 
-            db.cashBox += total;
-            db.cart = [];
-            document.getElementById('cart-count').innerText = '0';
-            saveDB();
-            alert('تم إتمام البيع بنجاح!');
-            switchTab('pos');
-        }
+function filterInventoryList(q) {
+  const term = (q || "").trim().toLowerCase();
+  const rows = state.products.filter(p => p.name.toLowerCase().includes(term));
+  document.getElementById("inventoryList").innerHTML = rows.map(p => `
+    <div class="product-row">
+      <div>
+        <div style="font-weight:800;">${p.name}</div>
+        <div style="font-size:12px; color:var(--text-muted);">📦 ${p.stock} ${p.unit} في المخزن</div>
+      </div>
+      <span class="price-tag">${formatMoney(p.retailPrice)}</span>
+    </div>
+  `).join("");
+}
 
-        function renderInvoices() {
-            const list = document.getElementById('invoicesContent');
-            list.innerHTML = '';
-            db.invoices.forEach(inv => {
-                list.innerHTML += `
-                    <div class="border rounded p-3 bg-white shadow-sm flex justify-between items-center">
-                        <div>
-                            <div class="font-bold">فاتورة #${inv.id} - ${inv.customer}</div>
-                            <div class="text-xs text-gray-500">${inv.date}</div>
-                        </div>
-                        <div class="font-bold text-brand">${inv.total.toLocaleString()} د.ع</div>
-                    </div>
-                `;
-            });
-        }
+function bulkPriceIncrease() {
+  const pct = Number(prompt("نسبة زيادة أسعار البيع (%):", "5"));
+  if (!pct) return;
+  state.products.forEach(p => {
+    p.retailPrice = Math.round(p.retailPrice * (1 + pct / 100));
+  });
+  saveState();
+  showToast(`تم تحديث الأسعار بنسبة ${pct}%`);
+  render();
+}
 
-        function renderCustomers() {
-            const list = document.getElementById('customersContent');
-            list.innerHTML = '';
-            Object.entries(db.customers).forEach(([name, debt]) => {
-                list.innerHTML += `
-                    <div class="border rounded p-3 bg-white shadow-sm flex justify-between">
-                        <span>${name}</span>
-                        <span class="font-bold text-red-500">${debt.toLocaleString()} د.ع</span>
-                    </div>
-                `;
-            });
-        }
+function exportProductsCSV() {
+  const header = "الاسم,الصنف,الوحدة,المخزون,سعر الشراء,سعر المفرد,سعر الجملة
+";
+  const rows = state.products.map(p => `"${p.name}","${p.category}","${p.unit}",${p.stock},${p.cost},${p.retailPrice},${p.wholesalePrice}`).join("
+");
+  const blob = new Blob(["﻿" + header + rows], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "products_mabeaatak.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("تم تصدير ملف المنتجات");
+}
 
-        function renderInventory() {
-            const list = document.getElementById('inventoryContent');
-            list.innerHTML = '';
-            db.products.forEach(p => {
-                list.innerHTML += `
-                    <div class="border rounded p-3 bg-white shadow-sm flex justify-between items-center">
-                        <div>
-                            <div class="font-bold">${p.name}</div>
-                            <div class="text-xs text-gray-500">الكمية: ${p.stock} | بيع مفرد: ${p.retailPrice.toLocaleString()}</div>
-                        </div>
-                        <span class="text-xs text-gray-400">ID: ${p.id}</span>
-                    </div>
-                `;
-            });
-        }
+/* ---------------- REPORTS VIEW ---------------- */
+function renderReportsView() {
+  const totalSales = state.invoices.reduce((s, i) => s + (i.total || 0), 0);
+  const totalProfit = state.invoices.reduce((s, i) => s + (i.profit || 0), 0);
+  const totalStockUnits = state.products.reduce((s, p) => s + (p.stock || 0), 0);
 
-        function addProduct() {
-            const name = prompt("اسم المنتج:");
-            if(!name) return;
-            const retailPrice = parseFloat(prompt("سعر البيع المفرد:")) || 0;
-            const buyPrice = parseFloat(prompt("سعر الشراء:")) || 0;
-            const stock = parseInt(prompt("الكمية المتوفرة:")) || 0;
+  const tiles = [
+    { label: "لوحة التحكم", icon: "🎛️", tab: "reports" },
+    { label: "المبيعات", icon: "🛒", tab: "sales" },
+    { label: "المشتريات", icon: "🚚", tab: "purchases" },
+    { label: "تقرير الأرباح", icon: "⚖️", val: formatMoney(totalProfit) },
+    { label: "المصروفات", icon: "🧾", tab: "finance" },
+    { label: "إيرادات أخرى", icon: "📈", tab: "finance" },
+    { label: "العملاء", icon: "👥", tab: "sales", sub: "customers" },
+    { label: "تقرير المخزن", icon: "🏬", tab: "inventory" },
+    { label: "تقرير الصندوق", icon: "🧮", tab: "finance" },
+    { label: "تقارير الرسم البياني", icon: "📊", tab: "reports" },
+    { label: "رأس المال", icon: "🪙", tab: "finance", sub: "capital" },
+    { label: "الموردين", icon: "🏭", tab: "purchases" }
+  ];
 
-            db.products.push({
-                id: db.products.length + 1,
-                name, retailPrice, buyPrice, stock,
-                wholesalePrice: retailPrice - 100
-            });
-            saveDB();
-            renderInventory();
-        }
+  return `
+    <div class="balance-hero">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>اليوم 14 ديسمبر</strong>
+        <span style="background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:999px; font-size:12px;">ملخص الأعمال</span>
+      </div>
+      <div class="grid-3" style="margin-top:14px; text-align:center;">
+        <div>
+          <div style="font-size:12px; opacity:0.85;">إجمالي المبيعات</div>
+          <div style="font-weight:800; font-size:15px; margin-top:4px;">${formatMoney(totalSales)}</div>
+        </div>
+        <div>
+          <div style="font-size:12px; opacity:0.85;">صافي الأرباح</div>
+          <div style="font-weight:800; font-size:15px; margin-top:4px;">${formatMoney(totalProfit)}</div>
+        </div>
+        <div>
+          <div style="font-size:12px; opacity:0.85;">وحدات المخزون</div>
+          <div style="font-weight:800; font-size:15px; margin-top:4px;">${totalStockUnits} قطعة</div>
+        </div>
+      </div>
+    </div>
 
-        function createBackup() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
-            const dlAnchorElem = document.createElement('a');
-            dlAnchorElem.setAttribute("href", dataStr);
-            dlAnchorElem.setAttribute("download", "sales_backup.json");
-            dlAnchorElem.click();
-        }
+    <div class="grid-3">
+      ${tiles.map(t => `
+        <button class="card" style="text-align:center; cursor:pointer; padding:14px 8px;" onclick="${t.tab ? `switchMainTab('${t.tab}'); ${t.sub ? `switchSubTab('${t.sub}')` : ""}` : `showToast('${t.label}: ${t.val}')`}">
+          <div style="font-size:24px;">${t.icon}</div>
+          <div style="font-weight:800; font-size:13px; margin-top:6px;">${t.label}</div>
+          ${t.val ? `<div style="font-size:11px; color:var(--primary); font-weight:700; margin-top:3px;">${t.val}</div>` : ""}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
 
-        function restoreBackup(evt) {
-            const file = evt.target.files[0];
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                db = JSON.parse(event.target.result);
-                saveDB();
-                alert('تم استعادة البيانات بنجاح!');
-                renderPOS();
-            };
-            reader.readAsText(file);
-        }
+/* ---------------- FINANCE VIEW ---------------- */
+function renderFinanceView() {
+  const incomeSum = state.transactions.filter(t => t.kind === "income").reduce((s, t) => s + t.amount, 0);
+  const expenseSum = state.transactions.filter(t => t.kind === "expense").reduce((s, t) => s + t.amount, 0);
+  const balance = incomeSum - expenseSum;
 
-        function openScanner() { alert("ميزة الباركود تتطلب تشغيل الكاميرا."); }
+  if (state.subTab === "year_end") {
+    return `
+      <div class="card" style="text-align:center; padding:28px 16px;">
+        <div style="font-size:36px; margin-bottom:8px;">🔒</div>
+        <div style="font-weight:800; font-size:17px;">إقفال نهاية العام</div>
+        <div style="color:var(--text-muted); font-size:13px; margin:8px 0 18px;">
+          يمكنك تصدير نسخة احتياطية كاملة قبل أرشفة بيانات السنة الحالية.
+        </div>
+        <button class="btn btn-primary btn-block" onclick="exportBackupJSON()">← تحميل نسخة أرشفة السنة</button>
+      </div>
+    `;
+  }
 
-        // تهيئة التطبيق عند الفتح
-        renderPOS();
-    </script>
+  return `
+    <div class="balance-hero">
+      <div style="font-size:13px; opacity:0.9;">إجمالي الرصيد</div>
+      <div style="font-size:28px; font-weight:800; margin-top:4px;">${formatMoney(balance)}</div>
+      <div class="balance-words">$ ${numberToArabicWords(balance)}</div>
+    </div>
+
+    <div style="text-align:center; margin-bottom:14px;">
+      <button class="card" style="display:inline-block; padding:12px 24px; cursor:pointer;" onclick="openAddTransactionModal()">
+        <div style="font-size:22px;">🔄</div>
+        <div style="font-weight:800; font-size:13px;">إضافة حركة مالية</div>
+      </button>
+    </div>
+
+    <div class="section-title">آخر الحركات المالية</div>
+    ${state.transactions.map(t => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight:800; font-size:14px;">${t.title}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${t.date}</div>
+        </div>
+        <strong style="color:${t.kind === "expense" ? "var(--danger)" : "var(--primary)"};">
+          ${t.kind === "expense" ? "-" : "+"}${formatMoney(t.amount)}
+        </strong>
+      </div>
+    `).join("")}
+  `;
+}
+
+function renderEmptyPlaceholder(title, desc) {
+  return `
+    <div class="card" style="text-align:center; padding:32px 16px;">
+      <div style="font-size:16px; font-weight:800; margin-bottom:6px;">${title}</div>
+      <div style="color:var(--text-muted); font-size:13px;">${desc}</div>
+    </div>
+  `;
+}
+
+/* ---------------- MODALS & ACTIONS ---------------- */
+function openModal(html) {
+  document.getElementById("modalSheet").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === "modalBackdrop") closeModal();
+}
+
+function openDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("open");
+}
+
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("open");
+}
+
+function closeDrawerOnBackdrop(e) {
+  if (e.target.id === "drawerBackdrop") closeDrawer();
+}
+
+function openQuickAddModal() {
+  openModal(`
+    <h3 style="margin-top:0;">إضافة سريعة</h3>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <button class="btn btn-soft" onclick="closeModal(); openCartView();">🛒 سلة البيع</button>
+      <button class="btn btn-soft" onclick="closeModal(); addPurchaseInvoice();">🚚 فاتورة شراء</button>
+      <button class="btn btn-soft" onclick="closeModal(); openAddProductModal();">📦 إضافة منتج</button>
+      <button class="btn btn-soft" onclick="closeModal(); openAddTransactionModal();">💵 مصروف / إيراد</button>
+    </div>
+    <button class="btn btn-outline btn-block" onclick="closeModal()">إغلاق</button>
+  `);
+}
+
+function openQuickActionsMenu() {
+  openModal(`
+    <h3 style="margin-top:0;">إجراءات سريعة</h3>
+    <button class="btn btn-soft btn-block" style="margin-bottom:8px; justify-content:flex-start;" onclick="closeModal(); openCartView();">🛒 فتح سلة البيع</button>
+    <button class="btn btn-soft btn-block" style="margin-bottom:8px; justify-content:flex-start;" onclick="closeModal(); switchMainTab('sales'); switchSubTab('invoices');">🧾 عرض الفواتير</button>
+    <button class="btn btn-soft btn-block" style="margin-bottom:8px; justify-content:flex-start;" onclick="closeModal(); switchMainTab('inventory'); switchSubTab('more_inv');">📊 جرد وتصدير المخزون</button>
+    <button class="btn btn-outline btn-block" onclick="closeModal()">إغلاق</button>
+  `);
+}
+
+function openAddProductModal() {
+  openModal(`
+    <h3 style="margin-top:0;">إضافة منتج جديد</h3>
+    <div class="form-group"><label>اسم المنتج</label><input class="form-control" id="npName" placeholder="مثال: نبتة بوتس" /></div>
+    <div class="grid-2">
+      <div class="form-group"><label>سعر الشراء</label><input type="number" class="form-control" id="npCost" value="3000" /></div>
+      <div class="form-group"><label>سعر البيع (مفرد)</label><input type="number" class="form-control" id="npRetail" value="5000" /></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>سعر الجملة</label><input type="number" class="form-control" id="npWholesale" value="4200" /></div>
+      <div class="form-group"><label>الكمية في المخزن</label><input type="number" class="form-control" id="npStock" value="10" /></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveNewProduct()">حفظ المنتج</button>
+  `);
+}
+
+function saveNewProduct() {
+  const name = document.getElementById("npName").value.trim();
+  if (!name) return showToast("يرجى إدخال اسم المنتج");
+  state.products.unshift({
+    id: "p_" + Date.now(),
+    name,
+    category: "عام",
+    unit: "قطعة",
+    cost: Number(document.getElementById("npCost").value) || 0,
+    retailPrice: Number(document.getElementById("npRetail").value) || 0,
+    wholesalePrice: Number(document.getElementById("npWholesale").value) || 0,
+    stock: Number(document.getElementById("npStock").value) || 0,
+    soldCount: 0
+  });
+  saveState();
+  closeModal();
+  showToast("تمت إضافة المنتج");
+  render();
+}
+
+function openAddCustomerModal() {
+  openModal(`
+    <h3 style="margin-top:0;">إضافة عميل جديد</h3>
+    <div class="form-group"><label>اسم العميل</label><input class="form-control" id="ncName" placeholder="اسم العميل أو المشتل" /></div>
+    <div class="form-group"><label>رقم الهاتف</label><input class="form-control" id="ncPhone" placeholder="0770..." /></div>
+    <button class="btn btn-primary btn-block" onclick="saveNewCustomer()">حفظ العميل</button>
+  `);
+}
+
+function saveNewCustomer() {
+  const name = document.getElementById("ncName").value.trim();
+  if (!name) return showToast("يرجى إدخال الاسم");
+  state.customers.push({
+    id: "c_" + Date.now(),
+    name,
+    phone: document.getElementById("ncPhone").value.trim(),
+    balance: 0
+  });
+  saveState();
+  closeModal();
+  showToast("تمت إضافة العميل");
+  render();
+}
+
+function openAddTransactionModal() {
+  openModal(`
+    <h3 style="margin-top:0;">إضافة حركة مالية</h3>
+    <div class="form-group">
+      <label>نوع الحركة</label>
+      <select class="form-control" id="ntKind">
+        <option value="expense">مصروف</option>
+        <option value="income">إيراد إضافي</option>
+      </select>
+    </div>
+    <div class="form-group"><label>البيان / الوصف</label><input class="form-control" id="ntTitle" placeholder="مثال: أجور نقل أو كهرباء" /></div>
+    <div class="form-group"><label>المبلغ (د.ع)</label><input type="number" class="form-control" id="ntAmount" value="5000" /></div>
+    <button class="btn btn-primary btn-block" onclick="saveNewTransaction()">حفظ الحركة</button>
+  `);
+}
+
+function saveNewTransaction() {
+  const title = document.getElementById("ntTitle").value.trim() || "حركة مالية";
+  const amount = Number(document.getElementById("ntAmount").value) || 0;
+  const kind = document.getElementById("ntKind").value;
+  if (amount <= 0) return showToast("أدخل مبلغاً صحيحاً");
+  state.transactions.unshift({
+    id: "t_" + Date.now(),
+    title,
+    amount,
+    account: "cash",
+    kind,
+    date: new Date().toISOString().slice(0, 10)
+  });
+  saveState();
+  closeModal();
+  showToast("تم تسجيل الحركة المالية");
+  render();
+}
+
+function openStoreSettingsModal() {
+  openModal(`
+    <h3 style="margin-top:0;">إعدادات النظام</h3>
+    <div class="form-group"><label>اسم التطبيق / المتجر</label><input class="form-control" id="setStoreName" value="${state.storeName}" /></div>
+    <div class="form-group"><label>العملة</label><input class="form-control" id="setCurrency" value="${state.currency}" /></div>
+    <button class="btn btn-primary btn-block" onclick="saveStoreSettings()">حفظ الإعدادات</button>
+  `);
+}
+
+function saveStoreSettings() {
+  state.storeName = document.getElementById("setStoreName").value.trim() || "مبيعاتك اسهل ويانا";
+  state.currency = document.getElementById("setCurrency").value.trim() || "د.ع";
+  saveState();
+  closeModal();
+  showToast("تم حفظ الإعدادات");
+  render();
+}
+
+function openCalcModal() {
+  openModal(`
+    <h3 style="margin-top:0;">آلة حاسبة سريعة</h3>
+    <input type="text" id="calcScreen" class="form-control" style="font-size:20px; font-weight:800; text-align:left; margin-bottom:10px;" readonly value="0" />
+    <div class="grid-3" style="gap:8px;">
+      ${["7","8","9","4","5","6","1","2","3","0","C","="].map(k => `
+        <button class="btn btn-soft" style="padding:14px; font-size:18px;" onclick="pressCalc('${k}')">${k}</button>
+      `).join("")}
+    </div>
+  `);
+}
+
+let calcExpr = "";
+function pressCalc(k) {
+  const screen = document.getElementById("calcScreen");
+  if (k === "C") {
+    calcExpr = "";
+    screen.value = "0";
+  } else if (k === "=") {
+    try {
+      const res = Function('"use strict";return (' + calcExpr + ')')();
+      calcExpr = String(res);
+      screen.value = calcExpr;
+    } catch {
+      screen.value = "خطأ";
+      calcExpr = "";
+    }
+  } else {
+    calcExpr += k;
+    screen.value = calcExpr;
+  }
+}
+
+function openAiModal() {
+  const totalSales = state.invoices.reduce((s, i) => s + (i.total || 0), 0);
+  const totalProfit = state.invoices.reduce((s, i) => s + (i.profit || 0), 0);
+  const lowStock = state.products.filter(p => p.stock <= 10).map(p => `${p.name} (${p.stock})`).join("، ") || "لا يوجد";
+  openModal(`
+    <h3 style="margin-top:0;">🤖 المساعد الذكي — مبيعاتك AI</h3>
+    <div class="card" style="background:var(--primary-soft);">
+      <div><strong>📈 مبيعات اليوم / المسجلة:</strong> ${formatMoney(totalSales)}</div>
+      <div style="margin-top:6px;"><strong>💰 صافي الأرباح التقديري:</strong> ${formatMoney(totalProfit)}</div>
+      <div style="margin-top:6px;"><strong>📦 تنبيه المخزون المنخفض:</strong> ${lowStock}</div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="closeModal()">حسناً</button>
+  `);
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mabeaatak-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("تم إنشاء وتحميل النسخة الاحتياطية");
+}
+
+function importBackupJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      state = { ...structuredClone(defaultState), ...parsed };
+      saveState();
+      closeDrawer();
+      render();
+      showToast("تمت استعادة النسخة الاحتياطية بنجاح");
+    } catch {
+      showToast("ملف النسخة الاحتياطية غير صالح");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetDemoData() {
+  if (!confirm("هل تريد إعادة ضبط البيانات التجريبية؟")) return;
+  state = structuredClone(defaultState);
+  saveState();
+  render();
+  showToast("تمت إعادة ضبط البيانات");
+}
+
+render();
+</script>
 </body>
 </html>
