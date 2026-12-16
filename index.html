@@ -51,17 +51,41 @@ label{font-size:11px;color:var(--muted)}input,select{width:100%;padding:10px;bor
 .sale-summary input{max-width:120px;margin:0;padding:7px;text-align:center}
 .sale-bottom{display:flex;gap:8px;align-items:stretch;margin-top:12px}
 .sale-bottom .btn{flex:1;font-size:16px;padding:15px}
-</style></head>
+
+.day-summary{background:#e4efeb;border:1px solid #cbded5;border-radius:16px;padding:14px;margin:12px 0}
+.day-summary .big{font-size:21px;font-weight:bold;color:var(--g)}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.home-action{border:1.5px solid var(--g);border-radius:14px;background:#fff;color:var(--g);padding:17px 8px;font-family:inherit;font-weight:bold;font-size:15px}
+.home-action span{display:block;font-size:25px;margin-bottom:7px}
+.invoice-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}
+.invoice-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.invoice-actions button{flex:1;min-width:75px}
+.invoice-detail-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf1ee}
+.modal-panel{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:white;border-radius:15px;padding:14px}
+.edit-item{background:#f3f8f5;border:1px solid var(--line);border-radius:10px;padding:9px;margin:8px 0}
+.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.edit-grid input{margin:4px 0}
+.assistant-answer{background:#fff;border:1px solid #ddd2ee;border-radius:12px;padding:11px;margin:8px 0;line-height:1.8}
+</head>
 <body>
 <header><div class="head"><button onclick="toast('القائمة')">☰</button><strong id="headTitle">إدارة المبيعات</strong><div><button onclick="showAdd()">＋</button><button onclick="toast('السلة')">▣</button></div></div>
 <div class="tabs" id="tabs"><button class="active" onclick="subtab(this,'الكل')">الكل</button><button onclick="subtab(this,'الأكثر مبيعاً')">الأكثر مبيعاً</button><button onclick="subtab(this,'المفضلة')">المفضلة</button><button onclick="subtab(this,'المضاف حديثاً')">المضاف حديثاً</button><button onclick="subtab(this,'التصنيفات')">التصنيفات</button></div></header>
 <main>
 <section id="dashboard">
-<div class="searchrow"><button class="round">🎙</button><input class="search" placeholder="ابحث عن منتج أو امسح الباركود"><button class="round">▦</button></div>
-<div class="banner">مرحباً بك في مبيعاتي — تابع مبيعاتك ومخزونك من مكان واحد.</div>
-<div class="section">المنتجات الأكثر مبيعاً <span class="muted">عرض الكل ←</span></div><div class="grid" id="homeProducts"></div>
-<div class="ai"><div class="row"><b>مساعد مبيعاتي الذكي</b><span>✦</span></div><p class="muted">اسأل عن مبيعاتك أو مخزونك أو أرباحك.</p><button class="btn purple" onclick="go('assistant')">فتح المساعد</button></div>
-<div class="section">ملخص اليوم</div><div class="grid"><div class="tile"><span class="tag">إجمالي المبيعات</span><b id="dashSales">0 د.ع</b></div><div class="tile"><span class="tag">عدد الفواتير</span><b id="dashCount">0</b></div></div>
+<div class="banner">أهلاً بك في مبيعاتي — كل عملياتك محفوظة على هذا الجهاز ويمكنك العمل دون إنترنت بعد تثبيت النسخة.</div>
+<div class="home-actions">
+<button class="home-action" onclick="go('sale')"><span>🛒</span>بدء عملية بيع</button>
+<button class="home-action" onclick="go('invoices')"><span>🧾</span>قائمة المبيعات</button>
+</div>
+<div class="section">ملخص اليوم <span class="muted" id="todayLabel"></span></div>
+<div class="day-summary">
+ <div class="row"><span>مبيعات اليوم</span><b class="big" id="dashSales">0 د.ع</b></div>
+ <div class="row" style="margin-top:10px"><span>عدد فواتير اليوم</span><b id="dashCount">0</b></div>
+ <div class="row" style="margin-top:10px"><span>صافي ربح اليوم</span><div class="row"><b class="profit" id="dashProfit">••••••</b><button class="eye" onclick="toggle('dashProfit')">🔒</button></div></div>
+</div>
+<div class="section">آخر المبيعات <button class="btn soft" onclick="go('invoices')">عرض الكل</button></div>
+<div id="homeRecentInvoices"></div>
+<div class="ai"><div class="row"><b>مساعد مبيعاتي الذكي</b><span>✦</span></div><p class="muted">تحليل محلي لمبيعاتك ومخزونك — يعمل دون إنترنت.</p><button class="btn purple" onclick="go('assistant')">فتح المساعد</button></div>
 </section>
 <section id="products" class="hidden"><div class="searchrow"><input id="findProduct" class="search" placeholder="بحث عن منتج..." oninput="renderProducts()"><button class="round" onclick="showAdd()">＋</button></div><div id="productList"></div></section>
 <section id="sale" class="hidden">
@@ -84,19 +108,25 @@ label{font-size:11px;color:var(--muted)}input,select{width:100%;padding:10px;bor
 </section>
 <section id="purchases" class="hidden"><div class="section">إدارة المشتريات</div><div class="card"><label>اسم المنتج</label><select id="purchaseProduct"></select><label>الكمية المضافة</label><input id="purchaseQty" type="number" min="1" value="1"><button class="btn" onclick="addStock()">إضافة للمخزون</button></div><div class="muted">تحديث كميات المنتجات عند شراء بضاعة جديدة.</div></section>
 <section id="reports" class="hidden"><div class="section">تقارير مالية</div><div class="grid"><div class="tile"><span class="tag">إجمالي المبيعات</span><b id="repSales">0 د.ع</b></div><div class="tile"><span class="tag">عدد الفواتير</span><b id="repCount">0</b></div><div class="tile"><span class="tag">تكلفة البضاعة المباعة</span><b id="repCost">0 د.ع</b></div><div class="tile"><span class="tag">صافي الربح</span><b id="repProfit">••••••</b><button onclick="toggle('repProfit')">👁</button></div></div><div class="card" style="margin-top:12px"><b>آخر الفواتير</b><div id="reportInvoices"></div></div></section>
-<section id="invoices" class="hidden"><div class="section">سجل الفواتير</div><div id="invoiceList"></div></section>
-<section id="assistant" class="hidden"><div class="ai"><h3>Prosto AI style / مساعد مبيعاتي</h3><p>المساعد الذكي — هذه واجهة تجريبية أولية.</p><input placeholder="اسأل عن مبيعاتك..."><button class="btn purple" onclick="toast('سيتم ربط المساعد لاحقاً')">إرسال</button></div></section>
+<section id="invoices" class="hidden">
+<div class="section">قائمة المبيعات</div>
+<div class="card"><label>عرض المبيعات حسب التاريخ</label><input id="invoiceDateFilter" type="date" onchange="renderInvoices()"><div class="row"><button class="btn soft" onclick="clearInvoiceFilter()">كل التواريخ</button><span class="muted" id="invoiceFilterLabel"></span></div></div>
+<div class="day-summary"><div class="row"><span>إجمالي المبيعات المعروضة</span><b class="big" id="listSalesTotal">0 د.ع</b></div><div class="row"><span>عدد الفواتير</span><b id="listInvoiceCount">0</b></div><div class="row"><span>صافي الربح</span><div class="row"><b id="listProfit" class="profit">••••••</b><button class="eye" onclick="toggle('listProfit')">🔒</button></div></div></div>
+<div id="invoiceList"></div>
+</section>
+<section id="assistant" class="hidden"><div class="ai"><h3>مساعد مبيعاتي المحلي</h3><p class="muted">يحلل بياناتك المخزنة على الجهاز. لا يحتاج إلى إنترنت، لكنه ليس نموذج ذكاء اصطناعي سحابياً ولا يستطيع تحديث نفسه تلقائياً.</p><div id="assistantSuggestions"></div><label>اكتب سؤالك</label><input id="assistantQuestion" placeholder="مثلاً: شكد بعت اليوم؟"><button class="btn purple" onclick="askAssistant()">تحليل السؤال</button><div id="assistantAnswer"></div></div></section>
 <section id="settings" class="hidden"><div class="section">الإعدادات</div><div class="card"><b>نسخ احتياطي للبيانات</b><p class="muted">احفظ بياناتك على جهازك واستعدها عند الحاجة.</p><button class="btn soft" onclick="backup()">تصدير نسخة احتياطية</button></div><div class="card"><b>العملة</b><p class="muted">الدينار العراقي — د.ع</p></div></section>
 </main>
 <nav class="bottom">
 <button class="active" data-id="dashboard" onclick="go('dashboard')"><i>⌂</i>الرئيسية</button>
 <button data-id="products" onclick="go('products')"><i>▦</i>المنتجات</button>
-<button data-id="sale" onclick="go('sale')"><i>🛒</i>سلة البيع</button>
+<button data-id="sale" onclick="go('sale')"><i>🛒</i>المبيعات</button>
 <button data-id="purchases" onclick="go('purchases')"><i>⇄</i>المشتريات</button>
-<button data-id="reports" onclick="go('reports')"><i>▥</i>التقارير</button>
+<button data-id="invoices" onclick="go('invoices')"><i>🧾</i>الفواتير</button><button data-id="reports" onclick="go('reports')"><i>▥</i>التقارير</button>
 <button data-id="settings" onclick="go('settings')"><i>⚙</i>المزيد</button>
 </nav>
 <div id="modal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:20;padding:20px;display:flex;align-items:center;justify-content:center"><div class="card" style="width:100%;max-width:430px"><div class="row"><b>إضافة منتج جديد</b><button class="eye" onclick="hideAdd()">✕</button></div><label>اسم المنتج</label><input id="newName" placeholder="اسم المنتج"><div class="row"><div style="flex:1"><label>سعر الشراء</label><input id="newCost" type="number" placeholder="0"></div><div style="flex:1"><label>سعر البيع</label><input id="newPrice" type="number" placeholder="0"></div></div><label>الكمية</label><input id="newQty" type="number" placeholder="0"><button class="btn" style="width:100%" onclick="saveProduct()">حفظ المنتج</button></div></div>
+<div id="invoiceModal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:25;padding:12px;display:flex;align-items:center;justify-content:center"><div class="modal-panel"><div class="row"><b id="invoiceModalTitle">تفاصيل الفاتورة</b><button class="eye" onclick="closeInvoiceModal()">✕</button></div><div id="invoiceModalBody"></div></div></div>
 <div id="toast" style="display:none;position:fixed;bottom:78px;left:15px;right:15px;background:#153e30;color:#fff;padding:12px;border-radius:10px;text-align:center;z-index:30"></div>
 <script>
 const K='mabiaati_prosto_v2';let db=JSON.parse(localStorage.getItem(K)||'{"products":[],"invoices":[]}'),cart=[],revealed={};
@@ -104,7 +134,7 @@ const $=id=>document.getElementById(id), money=n=>Math.round(n||0).toLocaleStrin
 function persist(){localStorage.setItem(K,JSON.stringify(db))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
-function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));$('headTitle').textContent=({dashboard:'إدارة المبيعات',products:'المنتجات',sale:'سلة البيع',purchases:'إدارة المشتريات',reports:'تقارير مالية',invoices:'فواتير البيع',assistant:'مساعد مبيعاتي',settings:'الإعدادات'})[id]||'مبيعاتي';$('tabs').style.display=['dashboard','products'].includes(id)?'flex':'none';render()}
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));$('headTitle').textContent=({dashboard:'الرئيسية',products:'المنتجات',sale:'المبيعات',purchases:'المشتريات',reports:'التقارير',invoices:'قائمة المبيعات',assistant:'المساعد الذكي',settings:'الإعدادات'})[id]||'مبيعاتي';$('tabs').style.display=['dashboard','products'].includes(id)?'flex':'none';render()}
 function subtab(el,t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');toast('عرض: '+t)}
 function showAdd(){$('modal').classList.remove('hidden')}function hideAdd(){$('modal').classList.add('hidden')}
 function saveProduct(){let name=$('newName').value.trim(),cost=+$('newCost').value,price=+$('newPrice').value,qty=+$('newQty').value;if(!name||!$('newCost').value||!$('newPrice').value||qty<0||cost<0||price<0){toast('أدخل بيانات المنتج كاملة');return}db.products.push({id:Date.now(),name,cost,price,qty});persist();hideAdd();['newName','newCost','newPrice','newQty'].forEach(x=>$(x).value='');render();toast('تمت إضافة المنتج')}
@@ -123,12 +153,15 @@ function renderCart(){let t=calc();$('cartCount').textContent=cart.length+' من
 </div>`}).join('')||'<div class="empty">السلة فارغة، أضف المنتجات</div>'} 
 function removeCart(id){cart=cart.filter(x=>x.id!==id);renderCart()}
 function toggle(id){revealed[id]=!revealed[id];if(id==='saleProfit')renderCart();else render()}
-function finishSale(){if(!cart.length){toast('أضف منتجات أولاً');return}let t=calc();cart.forEach(x=>{let p=db.products.find(p=>p.id===x.id);if(p)p.qty-=x.qty});db.invoices.unshift({id:Date.now(),date:new Date().toISOString(),items:cart.map(x=>({...x})),subtotal:t.subtotal,discount:t.discount,total:t.total,cost:t.cost,profit:t.profit});cart=[];$('discountInput').value=0;$('discountType').value='amount';revealed.saleProfit=false;persist();render();go('invoices');toast('تم حفظ الفاتورة')}
+function finishSale(){if(!cart.length){toast('أضف منتجات أولاً');return}let t=calc(),now=new Date();cart.forEach(x=>{let p=db.products.find(p=>p.id===x.id);if(p)p.qty-=x.qty});db.invoices.unshift({id:Date.now(),date:now.toISOString(),items:cart.map(x=>({...x})),subtotal:t.subtotal,discount:t.discount,total:t.total,cost:t.cost,profit:t.profit});cart=[];$('discountInput').value=0;$('discountType').value='amount';revealed.saleProfit=false;persist();render();go('invoices');toast('تم حفظ الفاتورة')}
 function addStock(){let id=+$('purchaseProduct').value,q=+$('purchaseQty').value,p=db.products.find(p=>p.id===id);if(!p||q<1){toast('اختر منتجاً وحدد الكمية');return}p.qty+=q;persist();render();toast('تم تحديث المخزون')}
 function renderInvoices(){let h=db.invoices.map(i=>`<div class="card"><div class="row"><b>فاتورة #${String(i.id).slice(-6)}</b><span class="muted">${new Date(i.date).toLocaleDateString('ar-IQ')}</span></div><div class="item"><span>المجموع قبل الخصم</span><b>${money(i.subtotal??i.total)}</b></div>${i.discount?`<div class="item"><span>الخصم</span><b>${money(i.discount)}</b></div>`:''}<div class="item"><span>المجموع بعد الخصم</span><b>${money(i.total)}</b></div><div class="item"><span>صافي الربح</span><div class="row"><b class="profit">${revealed['inv'+i.id]?money(i.profit):'••••••'}</b><button class="eye" onclick="revealed['inv${i.id}']=!revealed['inv${i.id}'];renderInvoices()">👁</button></div></div><div class="muted">${i.items.map(x=>esc(x.name)+' × '+x.qty).join(' · ')}</div></div>`).join('');$('invoiceList').innerHTML=h||'<div class="empty">لا توجد فواتير محفوظة</div>';$('reportInvoices').innerHTML=db.invoices.slice(0,4).map(i=>`<div class="item"><span>فاتورة #${String(i.id).slice(-6)}</span><b>${money(i.total)}</b></div>`).join('')||'<p class="muted">لا توجد بيانات بعد</p>'}
-function render(){let sum=db.invoices.reduce((s,i)=>s+i.total,0),pr=db.invoices.reduce((s,i)=>s+i.profit,0),cost=db.invoices.reduce((s,i)=>s+i.cost,0);$('homeProducts').innerHTML=db.products.slice(0,4).map(p=>productCard(p)).join('')||'<div class="empty">أضف منتجاتك حتى تظهر هنا</div>';$('dashSales').textContent=money(sum);$('dashCount').textContent=db.invoices.length;$('repSales').textContent=money(sum);$('repCount').textContent=db.invoices.length;$('repCost').textContent=money(cost);$('repProfit').textContent=revealed.repProfit?money(pr):'••••••';renderProducts();renderSaleChoices();renderCart();renderInvoices();$('purchaseProduct').innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.qty} قطعة</option>`).join('')||'<option>لا توجد منتجات</option>'}
+function render(){let today=invoicesForDay(todayKey()),dt=totalsFor(today),all=totalsFor(db.invoices);$('todayLabel').textContent=new Date().toLocaleDateString('ar-IQ');$('dashSales').textContent=money(dt.sales);$('dashCount').textContent=dt.count;$('dashProfit').textContent=revealed.dashProfit?money(dt.profit):'••••••';$('repSales').textContent=money(all.sales);$('repCount').textContent=all.count;$('repCost').textContent=money(all.cost);$('repProfit').textContent=revealed.repProfit?money(all.profit):'••••••';$('homeRecentInvoices').innerHTML=today.slice(0,3).map(i=>`<div class="invoice-card"><div class="row"><b>فاتورة #${String(i.id).slice(-6)}</b><b>${money(i.total)}</b></div><button class="btn soft" style="margin-top:8px;width:100%" onclick="go('invoices');openInvoice(${i.id})">عرض التفاصيل</button></div>`).join('')||'<div class="empty">ماكو مبيعات اليوم لحد الآن</div>';renderProducts();renderSaleChoices();renderCart();renderInvoices();$('purchaseProduct').innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.qty} قطعة</option>`).join('')||'<option>لا توجد منتجات</option>';let suggestion=lowStockSuggestion();$('assistantSuggestions').innerHTML='<div class="assistant-answer"><b>ملخص تلقائي:</b> '+esc(suggestion)+'</div>'}
+function lowStockSuggestion(){let low=db.products.filter(p=>p.qty<=0);return low.length?'تنبيه: '+low.length+' منتج مخزونه صفر أو بالسالب: '+low.slice(0,5).map(p=>p.name).join('، '):'المخزون لا يحتوي حالياً على منتجات بكميات سالبة أو صفرية.'}
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='mabiaati-backup.json';a.click();URL.revokeObjectURL(u)}
 render();
+// تحديث ملخص اليوم تلقائياً عند انتقال التاريخ المحلي إلى يوم جديد، حتى لو بقي التطبيق مفتوحاً.
+let renderedDay=todayKey();setInterval(()=>{let currentDay=todayKey();if(currentDay!==renderedDay){renderedDay=currentDay;render();toast('بدأ يوم جديد — تم تحديث ملخص المبيعات');}},30000);
 // تفعيل العمل دون إنترنت بعد أول زيارة متصلة
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
