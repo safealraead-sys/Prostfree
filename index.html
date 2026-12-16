@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#00583f"><title>مبيعاتي</title>
+<meta name="theme-color" content="#00583f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="مبيعاتي"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>مبيعاتي</title>
 <style>
 :root{--g:#00583f;--g2:#087454;--mint:#e7f1ed;--mint2:#d8e9e2;--bg:#f4f7f5;--ink:#123c2f;--muted:#71847c;--line:#d8e4de;--white:#fff;--purple:#38215f;--yellow:#f8d96b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:13px}
@@ -129,4 +129,14 @@ function renderInvoices(){let h=db.invoices.map(i=>`<div class="card"><div class
 function render(){let sum=db.invoices.reduce((s,i)=>s+i.total,0),pr=db.invoices.reduce((s,i)=>s+i.profit,0),cost=db.invoices.reduce((s,i)=>s+i.cost,0);$('homeProducts').innerHTML=db.products.slice(0,4).map(p=>productCard(p)).join('')||'<div class="empty">أضف منتجاتك حتى تظهر هنا</div>';$('dashSales').textContent=money(sum);$('dashCount').textContent=db.invoices.length;$('repSales').textContent=money(sum);$('repCount').textContent=db.invoices.length;$('repCost').textContent=money(cost);$('repProfit').textContent=revealed.repProfit?money(pr):'••••••';renderProducts();renderSaleChoices();renderCart();renderInvoices();$('purchaseProduct').innerHTML=db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${p.qty} قطعة</option>`).join('')||'<option>لا توجد منتجات</option>'}
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='mabiaati-backup.json';a.click();URL.revokeObjectURL(u)}
 render();
+// تفعيل العمل دون إنترنت بعد أول زيارة متصلة
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(() => {
+      if (!navigator.onLine) toast('تعمل مبيعاتي دون إنترنت');
+    }).catch(() => {});
+  });
+}
+window.addEventListener('offline', () => toast('انقطع الإنترنت — بيانات المبيعات محفوظة على الجهاز'));
+window.addEventListener('online', () => toast('عاد الاتصال بالإنترنت'));
 </script></body></html>
